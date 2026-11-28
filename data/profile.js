@@ -11,8 +11,8 @@ window.PORTFOLIO = {
         title: 'Arush Singh – Portfolio',
         logo: { text: 'Arush', accent: '.dev' },
         resumes: [
-            { label: 'Smart Contracts Dev. Resume', file: 'sc_dev_resume.pdf' },
-            { label: 'Protocol & ZK Eng. Resume', file: 'protocol_zk_eng_resume.pdf' }
+            { label: 'Smart Contracts Dev. Resume', file: 'sc_dev_cv.pdf' },
+            { label: 'Protocol & ZK Eng. Resume', file: 'protocol_zk_eng_cv.pdf' }
         ]
     },
 
