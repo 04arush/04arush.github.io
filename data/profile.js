@@ -22,7 +22,6 @@ window.PORTFOLIO = {
         { id: 'experience', kicker: 'Career', title: 'Experience', nav: 'Experience' },
         { id: 'projects', kicker: 'Portfolio', title: 'Projects & Hackathons', nav: 'Projects' },
         { id: 'skills', kicker: 'Expertise & Credentials', title: 'Skills & Certificates', nav: 'Skills' },
-        { id: 'writing', kicker: 'Writing', title: 'Blog & Series', nav: 'Writing', page: 'blog.html' },
         { id: 'roadmap', kicker: 'Growth & Milestones', title: 'Roadmaps', nav: 'Roadmap' },
         { id: 'contact', kicker: 'Get in Touch', title: 'Contact Me', nav: 'Contact' }
     ],

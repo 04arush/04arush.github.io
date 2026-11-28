@@ -1,8 +1,9 @@
 /*
  * Shared layout: header, mobile menu and footer, built from data/profile.js.
  * Include this as the first thing inside <body> (not deferred) so the header
- * is in place before the page paints. <body data-page="home|blog"> decides
- * how nav links are built.
+ * is in place before the page paints. <body data-page="..."> decides how nav
+ * links are built: on "home" they jump to sections, on any other page they
+ * link back to index.html#section.
  */
 (() => {
     const P = window.PORTFOLIO;

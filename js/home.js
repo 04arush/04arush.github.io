@@ -47,8 +47,7 @@
             current && ['company', current.org],
             ['roles', p.rolesShort || p.roles],
             ['based_in', p.location],
-            ['studying', studying],
-            ['latest_post', '…', 'latestPost']
+            ['studying', studying]
         ].filter(Boolean);
 
         const val = (v, id) => Array.isArray(v)
@@ -60,8 +59,7 @@
         const stats = [
             { n: `${P.projects.length}${P.moreProjects ? '+' : ''}`, label: 'Projects', href: '#projects' },
             { n: P.hackathons.length, label: 'Hackathons', href: '#projects' },
-            { n: P.certifications.length, label: 'Certifications', href: '#skills' },
-            { n: '—', label: 'Blog posts', href: '#writing', id: 'statPosts' }
+            { n: P.certifications.length, label: 'Certifications', href: '#skills' }
         ];
 
         return `
@@ -188,7 +186,7 @@
                     </div>
                 </div>
                 <div class="projects-grid" id="projectGrid">${P.projects.map(project).join('')}</div>
-                <p class="blog-empty" id="projectEmpty" hidden>No projects match this filter.</p>
+                <p class="empty-state" id="projectEmpty" hidden>No projects match this filter.</p>
                 ${P.moreProjects ? `
                     <div class="more-row">
                         ${ext(P.moreProjects.url, `${I.github} ${esc(P.moreProjects.label)} ${I.ext}`, 'btn btn-secondary more-btn')}
@@ -238,20 +236,6 @@
                 </div>`;
         },
 
-        writing() {
-            return `
-                <div id="blogHome" class="blog-home">
-                    <div class="blog-loading" aria-hidden="true">
-                        <div class="skeleton skeleton-card"></div>
-                        <div class="skeleton-stack">
-                            <div class="skeleton skeleton-row"></div>
-                            <div class="skeleton skeleton-row"></div>
-                            <div class="skeleton skeleton-row"></div>
-                        </div>
-                    </div>
-                </div>`;
-        },
-
         roadmap() {
             const STATUS = { done: 'Completed', ongoing: 'In progress', upcoming: 'Up next' };
             const active = Math.max(0, P.roadmaps.findIndex((r) => r.phases.some((ph) => ph.status === 'ongoing')));
@@ -266,7 +250,7 @@
                         <div class="road-head">
                             <h3 class="panel-title">${esc(r.track)}</h3>
                             <div class="road-progress">
-                                <div class="series-progress-bar"><span style="width:${pct}%"></span></div>
+                                <div class="progress-bar"><span style="width:${pct}%"></span></div>
                                 <span class="muted-mono">${done} of ${r.phases.length} phases complete</span>
                             </div>
                         </div>
@@ -412,22 +396,6 @@
         draw();
     }
 
-    // Live numbers from the blog (dev.to): post count + latest post in the hero card.
-    function initBlogStats() {
-        const stat = document.getElementById('statPosts');
-        const latest = document.getElementById('latestPost');
-        if (!window.BlogStore) return;
-        window.BlogStore.then(({ model }) => {
-            if (stat) stat.textContent = model.posts.length;
-            const p = model.posts[0];
-            if (latest) {
-                if (!p) { latest.closest('code') && (latest.textContent = '"coming soon"'); return; }
-                latest.outerHTML = `<a class="j-str j-link" href="${esc(p.url)}" target="_blank" rel="noopener">"${esc(p.title)}"</a>`;
-            }
-        }).catch(() => { /* leave placeholders */ });
-    }
-
     initTabs();
     initProjectFilter();
-    initBlogStats();
 })();
