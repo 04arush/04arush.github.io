@@ -1,0 +1,64 @@
+---
+/* Original illustration: a Merkle tree "hashing upward" to a root, with gears behind.
+   Swap this component to change the hero art for another field later. */
+---
+<figure class="engine" aria-label="Illustration: a Merkle tree whose leaves hash upward into a single root">
+    <svg viewBox="0 0 400 400" role="img" aria-hidden="true">
+        <defs>
+            <pattern id="eng-dots" width="7" height="7" patternUnits="userSpaceOnUse">
+                <circle cx="3.5" cy="3.5" r="1.4" fill="rgba(22,20,18,.35)"/>
+            </pattern>
+        </defs>
+        <circle cx="200" cy="215" r="176" fill="var(--yellow)" stroke="var(--ink)" stroke-width="4"/>
+        <circle cx="200" cy="215" r="176" fill="url(#eng-dots)"/>
+        <g class="gear g1" style="transform-origin:78px 120px"><circle cx="78" cy="120" r="44" fill="none" stroke="var(--ink)" stroke-width="16" stroke-dasharray="11.52"/><circle cx="78" cy="120" r="36" fill="var(--blue-deep)" stroke="var(--ink)" stroke-width="3"/><circle cx="78" cy="120" r="13.2" fill="var(--ink)"/></g>
+        <g class="gear g2" style="transform-origin:330px 120px"><circle cx="330" cy="120" r="34" fill="none" stroke="var(--ink)" stroke-width="16" stroke-dasharray="10.68"/><circle cx="330" cy="120" r="26" fill="var(--blue-deep)" stroke="var(--ink)" stroke-width="3"/><circle cx="330" cy="120" r="10.2" fill="var(--ink)"/></g>
+        <circle class="ring" cx="199.90000000000003" cy="82" r="40" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 7"/>
+        <g stroke="var(--ink)" stroke-width="4" stroke-linecap="round"><line class="e e0" x1="55.0" y1="330" x2="75.7" y2="250"/><line class="e e0" x1="96.4" y1="330" x2="75.7" y2="250"/><line class="e e0" x1="137.8" y1="330" x2="158.5" y2="250"/><line class="e e0" x1="179.2" y1="330" x2="158.5" y2="250"/><line class="e e0" x1="220.6" y1="330" x2="241.3" y2="250"/><line class="e e0" x1="262.0" y1="330" x2="241.3" y2="250"/><line class="e e0" x1="303.4" y1="330" x2="324.1" y2="250"/><line class="e e0" x1="344.8" y1="330" x2="324.1" y2="250"/><line class="e e1" x1="75.7" y1="250" x2="117.1" y2="165"/><line class="e e1" x1="158.5" y1="250" x2="117.1" y2="165"/><line class="e e1" x1="241.3" y1="250" x2="282.7" y2="165"/><line class="e e1" x1="324.1" y1="250" x2="282.7" y2="165"/><line class="e e2" x1="117.1" y1="165" x2="199.9" y2="82"/><line class="e e2" x1="282.7" y1="165" x2="199.9" y2="82"/></g>
+        <g stroke="var(--ink)" stroke-width="3.5"><rect class="n n0" x="43.0" y="318" width="24" height="24" rx="3"/><rect class="n n0" x="84.4" y="318" width="24" height="24" rx="3"/><rect class="n n0" x="125.8" y="318" width="24" height="24" rx="3"/><rect class="n n0" x="167.2" y="318" width="24" height="24" rx="3"/><rect class="n n0" x="208.6" y="318" width="24" height="24" rx="3"/><rect class="n n0" x="250.0" y="318" width="24" height="24" rx="3"/><rect class="n n0" x="291.4" y="318" width="24" height="24" rx="3"/><rect class="n n0" x="332.8" y="318" width="24" height="24" rx="3"/><circle class="n n1" cx="75.7" cy="250" r="14"/><circle class="n n1" cx="158.5" cy="250" r="14"/><circle class="n n1" cx="241.3" cy="250" r="14"/><circle class="n n1" cx="324.1" cy="250" r="14"/><circle class="n n2" cx="117.1" cy="165" r="17"/><circle class="n n2" cx="282.7" cy="165" r="17"/><circle class="n n3" cx="199.9" cy="82" r="24"/></g>
+        <text x="199.90000000000003" y="88" text-anchor="middle" class="root-label">ROOT</text>
+        
+    </svg>
+    <figcaption class="engine__tag caption">verify(proof) → <b>true</b></figcaption>
+</figure>
+
+<style>
+    .engine { position: relative; margin: 0; }
+    .engine svg { width: 100%; height: auto; overflow: visible; filter: drop-shadow(8px 8px 0 var(--ink)); }
+    .gear { animation: spin 18s linear infinite; }
+    .g2 { animation-direction: reverse; animation-duration: 12s; }
+    .ring { transform-origin: 199.90000000000003px 82px; animation: spin 30s linear infinite reverse; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .n { fill: var(--panel); animation: lit 4.8s infinite; }
+    .n0 { animation-delay: 0s; }
+    .n1 { animation-delay: .5s; }
+    .n2 { animation-delay: 1s; }
+    .n3 { animation-name: litroot; animation-delay: 1.5s; }
+    @keyframes lit {
+        0%, 40%, 100% { fill: var(--panel); }
+        8%, 30% { fill: var(--red); }
+    }
+    @keyframes litroot {
+        0%, 45%, 100% { fill: var(--panel); }
+        8%, 35% { fill: #fff; filter: drop-shadow(0 0 8px var(--red)); }
+    }
+    .e { animation: flow 4.8s infinite; }
+    .e1 { animation-delay: .25s; }
+    .e2 { animation-delay: .75s; }
+    @keyframes flow {
+        0%, 40%, 100% { stroke: var(--ink); }
+        10%, 25% { stroke: var(--red-deep); }
+    }
+    .root-label { font-family: var(--f-head); font-size: 15px; fill: var(--ink); letter-spacing: .08em; }
+    .engine__tag {
+        position: absolute;
+        left: -2%;
+        bottom: 2%;
+        font-family: var(--f-mono);
+        font-size: .82rem;
+        color: var(--ink);
+        transform: rotate(-3deg);
+    }
+    .engine__tag b { color: var(--red-deep); }
+</style>

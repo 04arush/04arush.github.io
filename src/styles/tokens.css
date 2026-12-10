@@ -1,0 +1,58 @@
+/* ── Design tokens: printed comic ─────────────────────────── */
+:root {
+    /* Paper & ink */
+    --paper: #f1e6cc;        /* aged newsprint (page) */
+    --panel: #fbf5e6;        /* panel interior, a touch brighter */
+    --ink: #161412;          /* warm black ink */
+    --ink-soft: #3b3630;     /* secondary text on paper */
+
+    /* Process colours */
+    --red: #d7263d;
+    --red-deep: #a3162a;
+    --blue: #1b4f9c;
+    --blue-deep: #12366d;
+    --yellow: #f5c518;
+    --yellow-soft: #fbe39a;
+
+    /* Night edition */
+    --night: #0d1424;
+    --night-2: #1a2440;
+    --night-ink: #e9e2cf;    /* text on night */
+    --night-soft: #aeb5c7;
+
+    /* Lines & depth */
+    --line: 3px;
+    --line-thin: 2px;
+    --shadow: 6px 6px 0 var(--ink);
+    --shadow-sm: 4px 4px 0 var(--ink);
+    --shadow-lg: 10px 10px 0 var(--ink);
+    --gutter: clamp(12px, 1.6vw, 18px);
+
+    /* Type */
+    --f-sfx: 'Bangers', 'Impact', sans-serif;
+    --f-head: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+    --f-body: 'Shantell Sans Variable', 'Comic Neue', 'Trebuchet MS', sans-serif;
+    --f-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+    /* Type scale (≈ 1.25 minor third) */
+    --t-xs: 0.8rem;
+    --t-sm: 0.9rem;
+    --t-base: 1.0625rem;
+    --t-md: 1.25rem;
+    --t-lg: 1.6rem;
+    --t-xl: clamp(2rem, 4vw, 2.8rem);
+    --t-2xl: clamp(2.6rem, 6vw, 4.2rem);
+    --t-cover: clamp(4.8rem, 13vw, 11rem);
+
+    --wrap: 1200px;
+    --header-h: 72px;
+    --ease-pop: cubic-bezier(.34, 1.56, .64, 1);
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+
+    /* Ben-Day dot textures */
+    --dots-ink: radial-gradient(circle, rgba(22, 20, 18, .16) 1.1px, transparent 1.5px) 0 0 / 7px 7px;
+    --dots-red: radial-gradient(circle, rgba(215, 38, 61, .55) 1.6px, transparent 2px) 0 0 / 8px 8px;
+    --dots-blue: radial-gradient(circle, rgba(27, 79, 156, .45) 1.6px, transparent 2.1px) 0 0 / 8px 8px;
+    --dots-yellow: radial-gradient(circle, rgba(245, 197, 24, .9) 1.9px, transparent 2.4px) 0 0 / 8px 8px;
+    --dots-night: radial-gradient(circle, rgba(233, 226, 207, .07) 1.1px, transparent 1.5px) 0 0 / 7px 7px;
+}

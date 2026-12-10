@@ -1,0 +1,60 @@
+---
+import '@fontsource/bangers/latin-400.css';
+import '@fontsource/anton/latin-400.css';
+import '@fontsource-variable/shantell-sans/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/comic.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { site, profile } from '../data/profile';
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="author" content={profile.name} />
+    <meta name="theme-color" content="#f1e6cc" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:site" content="@04arush" />
+    <script is:inline>
+        (function (d) {
+            d.classList.add('js');
+            try {
+                if (!sessionStorage.getItem('cover-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    d.classList.add('cover-intro');
+                    setTimeout(function () { d.classList.remove('cover-intro'); }, 2000);
+                }
+                sessionStorage.setItem('cover-seen', '1');
+            } catch (e) { /* storage blocked */ }
+        })(document.documentElement);
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+        <slot />
+    </main>
+    <Footer />
+    <script>
+        import '../scripts/main';
+    </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+---
+import SectionHead from '../comic/SectionHead.astro';
+import { profile, currentRole, md } from '../../data/profile';
+import { icons } from '../../data/icons';
+
+const facts = [
+    currentRole && { icon: 'briefcase', label: 'Currently', value: `${currentRole.role} at ${currentRole.org}`, sub: `Since ${currentRole.start}`, tone: 'red' },
+    { icon: 'pin', label: 'Based in', value: profile.location, sub: profile.availability, tone: 'blue' },
+    { icon: 'cap', label: 'Studying', value: profile.education.degree, sub: `${profile.education.school}, ${profile.education.period}`, tone: 'yellow' }
+].filter(Boolean) as { icon: string; label: string; value: string; sub: string; tone: string }[];
+---
+<section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+        <SectionHead id="about" title="About" />
+        <div class="about">
+            <article class="panel about__story" data-reveal>
+                <span class="caption caption--tiny about__meanwhile">Meanwhile, in New Delhi…</span>
+                <div class="about__text">
+                    {profile.about.map((p) => <p set:html={md(p)} />)}
+                </div>
+                {profile.offDuty && <p class="bubble about__off">{profile.offDuty}</p>}
+            </article>
+            {facts.map((f, i) => (
+                <div class={`panel about__fact about__fact--${f.tone}`} data-reveal style={`--i:${i + 1}`}>
+                    <div class="bubble about__bubble" style={`--tail-x:${i % 2 ? 70 : 24}%`}>
+                        <span class="about__label"><Fragment set:html={icons[f.icon]} />{f.label}</span>
+                        <strong>{f.value}</strong>
+                        <small>{f.sub}</small>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .about {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        grid-template-rows: repeat(3, auto);
+        gap: var(--gutter);
+    }
+    .about__story {
+        grid-row: span 3;
+        display: flex;
+        flex-direction: column;
+        padding-top: 44px;
+        font-size: 1.1rem;
+        line-height: 1.7;
+    }
+    .about__text { flex: 1; }
+    .about__text p { max-width: 62ch; }
+    .about__text p + p { margin-top: 1em; }
+    .about__story :global(b) { background: linear-gradient(transparent 58%, var(--yellow) 58% 92%, transparent 92%); }
+    .about__off {
+        --tail-x: 30px;
+        align-self: flex-start;
+        margin: 2em 0 20px;
+        padding: .6em 1.3em;
+        font-weight: 400;
+        font-size: .92rem;
+        color: var(--ink-soft);
+        text-align: left;
+        border-width: var(--line-thin);
+    }
+    .about__meanwhile { position: absolute; top: -3px; left: -3px; transform: none; box-shadow: none; }
+
+    .about__fact {
+        padding: 22px 22px 40px;
+        display: flex;
+        align-items: center;
+    }
+    .about__fact--red { background: var(--red); background-image: var(--dots-ink); }
+    .about__fact--blue { background: var(--blue); background-image: var(--dots-ink); }
+    .about__fact--yellow { background: var(--yellow); background-image: var(--dots-red); }
+    .about__fact:nth-child(3) { rotate: .6deg; }
+    .about__fact:nth-child(4) { rotate: -.5deg; }
+
+    .about__bubble {
+        width: 100%;
+        display: grid;
+        gap: 2px;
+        padding: 14px 22px;
+    }
+    .about__label {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-family: var(--f-head);
+        font-size: .8rem;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: var(--red);
+    }
+    .about__label :global(svg) { width: 14px; height: 14px; }
+    .about__bubble strong { font-size: 1.08rem; line-height: 1.3; }
+    .about__bubble small { font-size: .85rem; color: var(--ink-soft); }
+
+    @media (max-width: 860px) {
+        .about { grid-template-columns: 1fr; }
+        .about__story { grid-row: auto; }
+    }
+</style>

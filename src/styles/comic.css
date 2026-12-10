@@ -1,0 +1,253 @@
+/* ── Comic primitives ─────────────────────────────────────── */
+
+/* Panel: the basic framed unit of the page */
+.panel {
+    position: relative;
+    background: var(--panel);
+    border: var(--line) solid var(--ink);
+    box-shadow: var(--shadow);
+    padding: clamp(18px, 2.4vw, 28px);
+}
+.panel--night {
+    background: var(--night-2);
+    color: var(--night-ink);
+    border-color: var(--ink);
+}
+
+/* Caption box (narration) */
+.caption {
+    display: inline-block;
+    background: var(--yellow);
+    border: var(--line-thin) solid var(--ink);
+    padding: .5em .85em;
+    font-weight: 600;
+    line-height: 1.45;
+    box-shadow: 3px 3px 0 var(--ink);
+}
+.caption--cream { background: var(--yellow-soft); }
+.caption--tiny {
+    font-size: .72rem;
+    font-weight: 600;
+    font-style: italic;
+    padding: .3em .6em;
+    letter-spacing: .01em;
+}
+
+/* Speech bubble with tail. --tail-x positions the tail. */
+.bubble {
+    --tail-x: 28px;
+    position: relative;
+    background: #fff;
+    border: var(--line) solid var(--ink);
+    border-radius: 999px / 70%;
+    padding: 1em 1.6em;
+    line-height: 1.4;
+    text-align: center;
+}
+.bubble::before, .bubble::after {
+    content: '';
+    position: absolute;
+    left: var(--tail-x);
+    top: 100%;
+    border-style: solid;
+}
+.bubble::before {
+    border-width: 22px 8px 0 14px;
+    border-color: var(--ink) transparent transparent transparent;
+    transform: skewX(-18deg);
+    margin-top: 0;
+}
+.bubble::after {
+    border-width: 15px 4px 0 8px;
+    border-color: #fff transparent transparent transparent;
+    transform: skewX(-18deg);
+    margin-top: -3px;
+    margin-left: 4px;
+}
+.bubble--box { border-radius: 22px; text-align: left; }
+
+/* Starburst (SFX / callouts) */
+.burst {
+    --burst-bg: var(--yellow);
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    padding: 1.6em 1.9em;
+    font-family: var(--f-sfx);
+    letter-spacing: .04em;
+    line-height: .95;
+    text-align: center;
+    color: var(--ink);
+    isolation: isolate;
+}
+.burst::before, .burst::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    clip-path: polygon(50% 0%, 59% 16%, 78% 6%, 76% 26%, 98% 24%, 85% 41%, 100% 55%, 82% 63%, 92% 82%, 71% 78%, 66% 100%, 52% 85%, 36% 99%, 32% 80%, 10% 89%, 17% 69%, 0% 58%, 16% 44%, 3% 25%, 24% 26%, 21% 6%, 40% 16%);
+}
+.burst::before { background: var(--ink); transform: translate(5px, 5px); }
+.burst::after { background: var(--burst-bg); inset: 4px; }
+.burst--red { --burst-bg: var(--red); color: #fff; }
+.burst--blue { --burst-bg: var(--blue); color: #fff; }
+
+/* Rubber-stamp badge */
+.stamp {
+    display: inline-block;
+    font-family: var(--f-head);
+    font-size: .82rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--stamp, var(--red));
+    border: 2.5px solid currentColor;
+    padding: .18em .55em .12em;
+    transform: rotate(var(--rot, -4deg));
+    border-radius: 3px;
+    background: transparent;
+    mix-blend-mode: multiply;
+    white-space: nowrap;
+    mask-image: radial-gradient(circle at 30% 40%, #000 60%, rgba(0, 0, 0, .75) 61%, #000 75%);
+}
+.stamp--blue { --stamp: var(--blue); }
+.stamp--ink { --stamp: var(--ink); }
+.panel--night .stamp { mix-blend-mode: normal; }
+
+/* Section heading: big cover-style title + rule */
+.section { position: relative; padding-block: clamp(72px, 10vw, 128px); }
+.section-head {
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+    margin-bottom: clamp(28px, 4vw, 48px);
+}
+.section-title {
+    font-family: var(--f-head);
+    font-size: var(--t-2xl);
+    line-height: .95;
+    letter-spacing: .01em;
+    text-transform: uppercase;
+    color: var(--ink);
+    /* layered 3D print: blue offset, then ink extrusion */
+    text-shadow:
+        3px 3px 0 var(--yellow),
+        6px 6px 0 var(--ink);
+}
+.section-rule {
+    flex: 1;
+    height: 10px;
+    margin-bottom: 10px;
+    border-block: var(--line-thin) solid var(--ink);
+    background: var(--dots-ink);
+}
+.section-lede {
+    max-width: 62ch;
+    margin: -12px 0 clamp(24px, 3vw, 36px);
+    color: var(--ink-soft);
+}
+
+/* 3D tilt card (driven by tilt.ts via --rx/--ry/--gx/--gy) */
+.tilt {
+    --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; --lift: 0px;
+    transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(var(--lift));
+    transform-style: preserve-3d;
+    transition: transform .4s var(--ease-out), box-shadow .3s var(--ease-out);
+    will-change: transform;
+}
+.tilt.is-tilting { transition: transform .08s linear, box-shadow .3s; --lift: 18px; box-shadow: var(--shadow-lg); }
+.tilt::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, .45), transparent 45%);
+    opacity: 0;
+    transition: opacity .3s;
+    mix-blend-mode: soft-light;
+}
+.tilt.is-tilting::after { opacity: 1; }
+.pop-z { transform: translateZ(40px); }
+
+/* SFX burst that pops out of a frame on hover */
+.sfx-pop {
+    position: absolute;
+    top: -26px;
+    right: -18px;
+    z-index: 3;
+    font-size: 1.25rem;
+    padding: 1.1em 1.3em;
+    transform: translateZ(60px) rotate(8deg) scale(0);
+    transition: transform .35s var(--ease-pop);
+    pointer-events: none;
+}
+.tilt:hover .sfx-pop, .tilt:focus-within .sfx-pop { transform: translateZ(60px) rotate(8deg) scale(1); }
+
+/* Click SFX (sfx.ts) */
+.click-sfx {
+    position: absolute;
+    z-index: 90;
+    pointer-events: none;
+    font-size: 1.4rem;
+    padding: 1em 1.2em;
+    animation: clickpop .75s var(--ease-pop) forwards;
+}
+@keyframes clickpop {
+    0% { transform: translate(-50%, -50%) scale(.2) rotate(var(--r)); opacity: 1; }
+    55% { transform: translate(-50%, -50%) scale(1) rotate(var(--r)); opacity: 1; }
+    100% { transform: translate(-50%, -70%) scale(1.05) rotate(var(--r)); opacity: 0; }
+}
+
+/* Generic tabs (tabs.ts) */
+.tab-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+.tab {
+    display: inline-flex;
+    align-items: center;
+    gap: .6em;
+    font-family: var(--f-head);
+    font-size: 1.05rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    padding: .5em 1em .45em;
+    border: var(--line) solid var(--ink);
+    background: var(--panel);
+    box-shadow: var(--shadow-sm);
+    transition: transform .12s, box-shadow .12s, background .15s;
+}
+.tab:hover { background: var(--yellow-soft); }
+.tab[aria-selected="true"] {
+    background: var(--ink);
+    color: var(--panel);
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--ink);
+}
+.tab__badge {
+    font-family: var(--f-mono);
+    font-size: .72rem;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    padding: .05em .45em;
+}
+
+/* Tilt cards that also "print in": keep the tilt transform after reveal */
+.js .tilt[data-reveal].is-in {
+    transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(var(--lift));
+    transition: transform .45s var(--ease-out), box-shadow .3s var(--ease-out), opacity .5s;
+    transition-delay: 0s;
+}
+.js .tilt[data-reveal].is-in.is-tilting { transition: transform .08s linear, box-shadow .3s; }
+
+/* Sub-section heading */
+.sub-title {
+    font-family: var(--f-head);
+    font-size: var(--t-xl);
+    text-transform: uppercase;
+    line-height: 1;
+    margin: clamp(56px, 7vw, 84px) 0 24px;
+    text-shadow: 3px 3px 0 var(--yellow);
+}

@@ -1,0 +1,227 @@
+---
+import { enabledSections, site, profile } from '../../data/profile';
+import { icons } from '../../data/icons';
+const nav = enabledSections.filter((s) => s.nav);
+---
+<header class="masthead" id="masthead">
+    <div class="wrap masthead__bar">
+        <a href="#top" class="logo" aria-label={`${profile.name}, back to top`}>
+            <span class="logo__issue" aria-hidden="true"><small>No.</small>{site.issue}</span>
+            <span class="logo__name">{profile.firstName}<span> {profile.lastName}</span></span>
+        </a>
+
+        <nav class="nav" aria-label="Main">
+            {nav.map((s) => <a href={`#${s.id}`} data-spy={s.id}>{s.nav}</a>)}
+        </nav>
+
+        <div class="masthead__right">
+            <div class="resume">
+                <button class="btn btn-yellow resume__btn" id="resumeBtn" type="button"
+                    aria-expanded="false" aria-controls="resumeMenu">
+                    Resume <Fragment set:html={icons.chevron} />
+                </button>
+                <div class="resume__menu bubble bubble--box" id="resumeMenu" hidden>
+                    <p class="resume__hint">Pick a version:</p>
+                    <ul>
+                        {site.resumes.map((r) => (
+                            <li><a href={r.file} target="_blank" rel="noopener"><Fragment set:html={icons.download} />{r.label}</a></li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu"
+                aria-expanded="false" aria-controls="mobileNav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile" hidden>
+        <ol>
+            {nav.map((s, i) => (
+                <li style={`--i:${i}`}><a href={`#${s.id}`}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{s.nav}</a></li>
+            ))}
+        </ol>
+        <div class="mobile-nav__resumes">
+            {site.resumes.map((r) => <a class="btn btn-yellow" href={r.file} target="_blank" rel="noopener"><Fragment set:html={icons.download} />{r.label} resume</a>)}
+        </div>
+    </nav>
+</header>
+
+<style>
+    .masthead {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--paper);
+        border-bottom: var(--line) solid var(--ink);
+        transition: box-shadow .25s;
+    }
+    .masthead.is-scrolled { box-shadow: 0 6px 0 rgba(22, 20, 18, .9); }
+    .masthead__bar {
+        height: var(--header-h);
+        display: flex;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        flex-shrink: 0;
+    }
+    .logo__issue {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        background: var(--red);
+        color: #fff;
+        border: var(--line) solid var(--ink);
+        font-family: var(--f-head);
+        font-size: 1.3rem;
+        line-height: .8;
+        box-shadow: 3px 3px 0 var(--ink);
+        transform: rotate(-4deg);
+        transition: transform .3s var(--ease-pop);
+    }
+    .logo__issue small { font-size: .55rem; letter-spacing: .08em; margin-bottom: -6px; }
+    .logo:hover .logo__issue { transform: rotate(4deg) scale(1.06); }
+    .logo__name {
+        font-family: var(--f-head);
+        font-size: 1.55rem;
+        letter-spacing: .02em;
+        text-transform: uppercase;
+        line-height: 1;
+    }
+    .logo__name span { color: var(--red); }
+
+    .nav {
+        display: flex;
+        gap: 4px;
+        margin-inline: auto;
+    }
+    .nav a {
+        position: relative;
+        padding: 8px 12px;
+        font-family: var(--f-head);
+        font-size: 1rem;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+        text-decoration: none;
+    }
+    .nav a::after {
+        content: '';
+        position: absolute;
+        left: 10px; right: 10px; bottom: 2px;
+        height: 4px;
+        background: var(--red);
+        border-radius: 2px;
+        transform: scaleX(0) skewX(-20deg);
+        transform-origin: left;
+        transition: transform .3s var(--ease-out);
+    }
+    .nav a:hover::after { transform: scaleX(.6) skewX(-20deg); }
+    .nav a.is-active::after { transform: scaleX(1) skewX(-20deg); }
+
+    .masthead__right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+    .nav + .masthead__right { margin-left: 0; }
+
+    .resume { position: relative; }
+    .resume__btn { font-size: .95rem; padding: .5em 1em .45em; }
+    .resume__btn :global(.i-chev) { width: 11px; height: 7px; transition: transform .2s; }
+    .resume__btn[aria-expanded="true"] :global(.i-chev) { transform: rotate(180deg); }
+    .resume__menu {
+        --tail-x: auto;
+        position: absolute;
+        right: 0;
+        top: calc(100% + 26px);
+        width: 280px;
+        padding: 16px 18px;
+        box-shadow: var(--shadow);
+        animation: bubblein .3s var(--ease-pop);
+        transform-origin: 80% 0;
+    }
+    .resume__menu::before, .resume__menu::after {
+        top: auto; bottom: 100%; left: auto; right: 40px;
+        transform: skewX(20deg) scaleY(-1);
+    }
+    .resume__menu::before { border-color: var(--ink) transparent transparent transparent; }
+    .resume__menu::after { margin-top: 0; margin-bottom: -4px; right: 44px; }
+    .resume__hint { font-size: .82rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 6px; }
+    .resume__menu a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 8px;
+        font-weight: 700;
+        text-decoration: none;
+        border-radius: 8px;
+    }
+    .resume__menu a:hover { background: var(--yellow-soft); }
+    .resume__menu :global(svg) { width: 18px; height: 18px; color: var(--red); flex-shrink: 0; }
+    @keyframes bubblein { from { transform: scale(.6); opacity: 0; } }
+
+    .menu-btn {
+        display: none;
+        width: 46px; height: 46px;
+        border: var(--line) solid var(--ink);
+        background: var(--panel);
+        box-shadow: 3px 3px 0 var(--ink);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+    }
+    .menu-btn span { width: 22px; height: 3px; background: var(--ink); transition: transform .25s, opacity .2s; }
+    .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .mobile-nav {
+        position: fixed;
+        inset: var(--header-h) 0 0;
+        background: var(--yellow);
+        background-image: var(--dots-red);
+        border-top: var(--line) solid var(--ink);
+        padding: 28px clamp(16px, 5vw, 40px);
+        overflow-y: auto;
+        animation: navin .35s var(--ease-out);
+    }
+    @keyframes navin { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+    .mobile-nav ol { display: grid; gap: 12px; }
+    .mobile-nav li a {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        background: var(--panel);
+        border: var(--line) solid var(--ink);
+        box-shadow: var(--shadow-sm);
+        padding: 12px 18px;
+        font-family: var(--f-head);
+        font-size: 1.9rem;
+        text-transform: uppercase;
+        text-decoration: none;
+        line-height: 1.1;
+        animation: navitem .4s var(--ease-pop) backwards;
+        animation-delay: calc(var(--i) * 45ms + 80ms);
+    }
+    .mobile-nav li:nth-child(even) a { transform: rotate(.8deg); }
+    .mobile-nav li:nth-child(odd) a { transform: rotate(-.8deg); }
+    .mobile-nav li a span { font-family: var(--f-mono); font-size: .9rem; color: var(--red); }
+    @keyframes navitem { from { opacity: 0; translate: -30px 0; } }
+    .mobile-nav__resumes { display: grid; gap: 10px; margin-top: 24px; }
+    .mobile-nav__resumes .btn { justify-content: center; background: var(--panel); }
+
+    @media (max-width: 960px) {
+        .nav { display: none; }
+        .menu-btn { display: flex; }
+        .masthead__right { margin-left: auto !important; }
+    }
+    @media (max-width: 520px) {
+        .resume { display: none; }
+        .logo__name { font-size: 1.3rem; }
+    }
+</style>

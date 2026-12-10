@@ -1,0 +1,204 @@
+---
+import SectionHead from '../comic/SectionHead.astro';
+import { visibleSkills, certifications } from '../../data/profile';
+import { icons } from '../../data/icons';
+
+const TONES = ['red', 'blue', 'yellow'];
+---
+<section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+        <SectionHead id="skills" title="Skills & Certifications" />
+
+        <div class="skills" data-tabs data-reveal>
+            <div class="tab-list" role="tablist" aria-label="Skill groups">
+                {visibleSkills.map((g, i) => (
+                    <button type="button" class="tab" role="tab" id={`skills-tab-${i}`} aria-controls={`skills-panel-${i}`}
+                        aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+                        {g.short}<span class="tab__badge">{g.core.length + g.more.length}</span>
+                    </button>
+                ))}
+            </div>
+            {visibleSkills.map((g, i) => (
+                <div class={`panel card card--${TONES[i % TONES.length]}`} role="tabpanel" id={`skills-panel-${i}`}
+                    aria-labelledby={`skills-tab-${i}`} hidden={i !== 0} tabindex="0">
+                    <div class="card__band">
+                        <h3 class="card__title">{g.group}</h3>
+                        <span class="card__count">{g.core.length + g.more.length} skills</span>
+                    </div>
+                    <div class="card__body">
+                        <div>
+                            <h4 class="card__label">Core stack</h4>
+                            <ul class="card__core">
+                                {g.core.map((s) => <li>{s}</li>)}
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="card__label">Also experienced with</h4>
+                            <ul class="chips">
+                                {g.more.map((s) => <li class="chip">{s}</li>)}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+
+        <h3 class="sub-title" data-reveal>Certifications</h3>
+        <p class="certs__hint" data-reveal>Flip a card to see who issued it and verify it.</p>
+        <ol class="certs">
+            {certifications.map((c, i) => (
+                <li class="flip" data-flip data-reveal style={`--i:${i % 4}`}>
+                    <div class="flip__inner">
+                        <div class="flip__face flip__front panel">
+                            <span class="flip__date">{c.date}</span>
+                            <h4 class="flip__title">{c.title}</h4>
+                            <button type="button" class="flip__btn" aria-label={`Show details for ${c.title}`}>
+                                <Fragment set:html={icons.flip} />Flip
+                            </button>
+                        </div>
+                        <div class="flip__face flip__back panel">
+                            <p class="flip__issuer"><small>Issued by</small>{c.issuer}</p>
+                            {c.url && <a class="btn btn-yellow flip__verify" href={c.url} target="_blank" rel="noopener">Verify<Fragment set:html={icons.ext} /></a>}
+                            <button type="button" class="flip__btn" aria-label={`Back to ${c.title}`}>
+                                <Fragment set:html={icons.flip} />Back
+                            </button>
+                        </div>
+                    </div>
+                </li>
+            ))}
+        </ol>
+    </div>
+</section>
+
+<style>
+    .skills { margin-bottom: 8px; }
+    .card { padding: 0; overflow: hidden; }
+    .card:focus-visible { outline-offset: 6px; }
+    .card--red { --band: var(--red); --band-fg: #fff; }
+    .card--blue { --band: var(--blue); --band-fg: #fff; }
+    .card--yellow { --band: var(--yellow); --band-fg: var(--ink); }
+    .card__band {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px clamp(18px, 2.4vw, 28px) 12px;
+        background: var(--band);
+        background-image: var(--dots-ink);
+        color: var(--band-fg);
+        border-bottom: var(--line) solid var(--ink);
+    }
+    .card__title {
+        font-family: var(--f-head);
+        font-size: clamp(1.5rem, 2.6vw, 2rem);
+        text-transform: uppercase;
+        line-height: 1.05;
+    }
+    .card__count { font-family: var(--f-mono); font-size: .8rem; font-weight: 700; white-space: nowrap; }
+    .card__body {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: clamp(20px, 3vw, 40px);
+        padding: clamp(18px, 2.4vw, 28px);
+    }
+    .card__label { font-weight: 700; font-size: .95rem; margin-bottom: 12px; color: var(--ink-soft); }
+    .card__core { display: grid; gap: 10px; }
+    .card__core li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--f-head);
+        font-size: 1.25rem;
+        letter-spacing: .02em;
+        text-transform: uppercase;
+        padding: 6px 12px;
+        border: var(--line) solid var(--ink);
+        background: var(--panel);
+        box-shadow: 3px 3px 0 var(--ink);
+        width: fit-content;
+    }
+    .card__core li::before {
+        content: '';
+        width: 14px; height: 14px;
+        background: var(--band);
+        border: 2px solid var(--ink);
+        clip-path: polygon(50% 0, 63% 35%, 100% 38%, 71% 60%, 81% 100%, 50% 77%, 19% 100%, 29% 60%, 0 38%, 37% 35%);
+    }
+    .card .chips { gap: 8px; }
+    .card .chip { font-size: .8rem; }
+
+    .certs__hint { color: var(--ink-soft); margin: -14px 0 24px; }
+
+    .certs {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: calc(var(--gutter) + 6px);
+    }
+    .flip { perspective: 1000px; min-height: 200px; }
+    .flip__inner {
+        position: relative;
+        height: 100%;
+        min-height: 200px;
+        transform-style: preserve-3d;
+        transition: transform .7s var(--ease-pop);
+    }
+    .flip.is-flipped .flip__inner { transform: rotateY(180deg); }
+    .flip__face {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        padding: 18px;
+    }
+    .flip__front { background: var(--panel); }
+    .flip:nth-child(3n + 1) .flip__front { background-image: linear-gradient(135deg, transparent 70%, rgba(215, 38, 61, .25) 70%); }
+    .flip:nth-child(3n + 2) .flip__front { background-image: linear-gradient(135deg, transparent 70%, rgba(27, 79, 156, .3) 70%); }
+    .flip:nth-child(3n) .flip__front { background-image: linear-gradient(135deg, transparent 70%, rgba(245, 197, 24, .35) 70%); }
+    .flip__back {
+        transform: rotateY(180deg);
+        background: var(--blue);
+        background-image: var(--dots-ink);
+        color: #fff;
+        justify-content: center;
+        gap: 14px;
+    }
+    .flip__date { font-family: var(--f-mono); font-size: .78rem; font-weight: 700; color: var(--red); }
+    .flip__title {
+        font-family: var(--f-head);
+        font-size: 1.3rem;
+        line-height: 1.12;
+        text-transform: uppercase;
+        margin-top: 8px;
+    }
+    .flip__issuer { display: grid; font-weight: 700; font-size: 1.2rem; }
+    .flip__issuer small { font-size: .82rem; font-weight: 600; opacity: .85; }
+    .flip__verify { width: fit-content; font-size: .95rem; padding: .5em 1em .45em; }
+    .flip__verify :global(.i-ext) { width: 11px; height: 11px; }
+    .flip__btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: auto;
+        width: fit-content;
+        font-weight: 700;
+        font-size: .85rem;
+        padding: 4px 10px;
+        border: var(--line-thin) solid currentColor;
+        border-radius: 999px;
+        transition: background .15s;
+    }
+    .flip__front .flip__btn:hover { background: var(--yellow-soft); }
+    .flip__back .flip__btn { margin-top: 0; }
+    .flip__back .flip__btn:hover { background: rgba(255, 255, 255, .15); }
+    .flip__btn :global(svg) { width: 15px; height: 15px; }
+
+    /* Without JS: show both faces stacked, no flipping */
+    :global(html:not(.js)) .flip__face { position: relative; backface-visibility: visible; transform: none; }
+    :global(html:not(.js)) .flip__btn { display: none; }
+
+    @media (max-width: 760px) {
+        .card__body { grid-template-columns: 1fr; }
+    }
+</style>

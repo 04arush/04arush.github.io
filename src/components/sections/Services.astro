@@ -1,0 +1,30 @@
+---
+/* Freelance services. Renders only when `services.enabled` is true and there are items
+   (see `enabledSections` in data/profile.ts). Styled to match the project panels. */
+import SectionHead from '../comic/SectionHead.astro';
+import { services, domainLabel } from '../../data/profile';
+---
+<section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+        <SectionHead id="services" title="Services" lede={services.intro} />
+        <ul class="services">
+            {services.items.map((s, i) => (
+                <li class="panel tilt service" data-tilt data-reveal style={`--i:${i % 3}`}>
+                    <p class="service__domains">{s.domains.map(domainLabel).join(', ')}</p>
+                    <h3 class="service__title">{s.title}</h3>
+                    <p>{s.desc}</p>
+                    <ul class="chips">{s.includes.map((x) => <li class="chip">{x}</li>)}</ul>
+                </li>
+            ))}
+        </ul>
+        <a class="btn btn-red services__cta" href="#contact">Start a project</a>
+    </div>
+</section>
+
+<style>
+    .services { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: calc(var(--gutter) + 8px); }
+    .service { display: grid; gap: 10px; align-content: start; }
+    .service__domains { font-family: var(--f-mono); font-size: .78rem; font-weight: 700; color: var(--red); }
+    .service__title { font-family: var(--f-head); font-size: 1.6rem; text-transform: uppercase; line-height: 1.05; }
+    .services__cta { margin-top: 28px; }
+</style>

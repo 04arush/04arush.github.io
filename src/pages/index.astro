@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/sections/Hero.astro';
+import About from '../components/sections/About.astro';
+import Experience from '../components/sections/Experience.astro';
+import Projects from '../components/sections/Projects.astro';
+import Services from '../components/sections/Services.astro';
+import Skills from '../components/sections/Skills.astro';
+import Roadmap from '../components/sections/Roadmap.astro';
+import Contact from '../components/sections/Contact.astro';
+import { enabledSections } from '../data/profile';
+
+// Section order and visibility come from `sections` in data/profile.ts.
+const COMPONENTS = { about: About, experience: Experience, projects: Projects, services: Services, skills: Skills, roadmap: Roadmap, contact: Contact };
+---
+<Base>
+    <Hero />
+    {enabledSections.map((s) => {
+        const Section = COMPONENTS[s.id];
+        return <Section />;
+    })}
+</Base>

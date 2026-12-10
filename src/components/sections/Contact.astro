@@ -1,0 +1,194 @@
+---
+import SectionHead from '../comic/SectionHead.astro';
+import Searchlight from '../comic/Searchlight.astro';
+import { contact, socials, md } from '../../data/profile';
+import { icons } from '../../data/icons';
+---
+<section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+        <SectionHead id="contact" title="Contact" />
+        <div class="contact">
+            <div class="panel panel--night contact__scene" data-reveal data-parallax>
+                <div class="contact__art"><Searchlight /></div>
+                <div class="contact__copy">
+                    <h3 class="bubble bubble--box contact__heading">{contact.heading}</h3>
+                    <p class="contact__text" set:html={md(contact.text)} />
+                    <ul class="contact__links">
+                        {socials.map((s) => (
+                            <li>
+                                <a href={s.url} {...(s.id === 'email' ? {} : { target: '_blank', rel: 'noopener' })}>
+                                    <span class="contact__icon"><Fragment set:html={icons[s.id]} /></span>
+                                    <span><small>{s.label}</small>{s.handle}</span>
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+
+            <form class="panel letter" id="contactForm" action={contact.formAction} method="POST" data-reveal style="--i:1">
+                <input type="hidden" name="_subject" value={contact.formSubject} />
+                <input type="text" name="_gotcha" class="letter__trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <h3 class="letter__title">Send a message</h3>
+                <div class="letter__row">
+                    <label>
+                        <span>Your name</span>
+                        <input type="text" name="name" required autocomplete="name" />
+                    </label>
+                    <label>
+                        <span>Your email</span>
+                        <input type="email" name="email" required autocomplete="email" />
+                    </label>
+                </div>
+                <label class="letter__grow">
+                    <span>Message</span>
+                    <textarea name="message" rows="6" required placeholder="What are you working on?"></textarea>
+                </label>
+                <div class="letter__foot">
+                    <button type="submit" class="btn btn-red">Send message</button>
+                    <p class="letter__status" id="formStatus" role="status"></p>
+                </div>
+                <span class="burst letter__sent" id="formBurst" aria-hidden="true">Sent!</span>
+            </form>
+        </div>
+    </div>
+</section>
+
+<style>
+    .contact {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: calc(var(--gutter) + 6px);
+        align-items: stretch;
+    }
+
+    .contact__scene {
+        --mx: 0; --my: 0;
+        padding: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: var(--shadow);
+        background: #070b15;
+    }
+    .contact__art {
+        position: relative;
+        height: clamp(220px, 24vw, 300px);
+        overflow: hidden;
+        border-bottom: var(--line) solid #000;
+    }
+    .contact__art :global(.searchlight) {
+        position: absolute;
+        inset: -12px;
+        width: calc(100% + 24px);
+        height: calc(100% + 24px);
+        transform: translate3d(calc(var(--mx) * -10px), calc(var(--my) * -8px), 0);
+        transition: transform .5s var(--ease-out);
+    }
+    .contact__copy {
+        position: relative;
+        padding: clamp(20px, 3vw, 32px);
+    }
+    .contact__heading {
+        --tail-x: 36px;
+        display: inline-block;
+        font-family: var(--f-head);
+        font-weight: 400;
+        font-size: clamp(1.4rem, 2.6vw, 2rem);
+        line-height: 1.1;
+        text-transform: uppercase;
+        color: var(--ink);
+        padding: 14px 20px;
+        margin: calc(-1 * clamp(56px, 6vw, 72px)) 0 30px;
+        box-shadow: 5px 5px 0 #000;
+        max-width: 22ch;
+    }
+    .contact__text { color: var(--night-ink); max-width: 52ch; margin-bottom: 18px; }
+    .contact__links { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    .contact__links a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 10px;
+        text-decoration: none;
+        color: var(--night-ink);
+        border: var(--line-thin) solid rgba(233, 226, 207, .25);
+        transition: background .2s, border-color .2s;
+        overflow-wrap: anywhere;
+    }
+    .contact__links a:hover { background: rgba(245, 197, 24, .12); border-color: var(--yellow); }
+    .contact__links small { display: block; font-size: .72rem; color: var(--night-soft); line-height: 1.2; }
+    .contact__icon {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 34px; height: 34px;
+        background: var(--yellow);
+        color: var(--ink);
+        border: var(--line-thin) solid #000;
+    }
+    .contact__icon :global(svg) { width: 17px; height: 17px; }
+
+    /* The form as a lined letter */
+    .letter {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        background:
+            repeating-linear-gradient(180deg, transparent 0 31px, rgba(27, 79, 156, .13) 31px 32px),
+            var(--panel);
+        background-position: 0 14px;
+    }
+    .letter__trap { position: absolute; left: -9999px; }
+    .letter__title {
+        font-family: var(--f-head);
+        font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+        text-transform: uppercase;
+        line-height: 1;
+    }
+    .letter__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .letter label { display: grid; gap: 6px; font-weight: 700; font-size: .95rem; }
+    .letter input, .letter textarea {
+        width: 100%;
+        padding: 11px 13px;
+        border: var(--line) solid var(--ink);
+        background: #fff;
+        font-weight: 500;
+        box-shadow: inset 3px 3px 0 rgba(22, 20, 18, .08);
+        transition: box-shadow .15s, background .15s;
+    }
+    .letter textarea { resize: vertical; min-height: 150px; height: 100%; }
+    .letter__grow { flex: 1; grid-template-rows: auto 1fr; }
+    .letter input:focus, .letter textarea:focus {
+        outline: none;
+        background: #fffdf4;
+        box-shadow: 4px 4px 0 var(--blue);
+    }
+    .letter input:user-invalid, .letter textarea:user-invalid { border-color: var(--red); }
+    .letter__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: auto; }
+    .letter__status { font-weight: 700; }
+    .letter__status.is-ok { color: var(--blue); }
+    .letter__status.is-err { color: var(--red-deep); }
+    .letter__sent {
+        position: absolute;
+        right: -24px;
+        bottom: 40px;
+        font-size: 2rem;
+        transform: scale(0) rotate(-12deg);
+        pointer-events: none;
+    }
+    .letter__sent.is-on { animation: sent 1.8s var(--ease-pop) forwards; }
+    @keyframes sent {
+        0% { transform: scale(0) rotate(-12deg); }
+        20%, 75% { transform: scale(1) rotate(-8deg); }
+        100% { transform: scale(0) rotate(-8deg); }
+    }
+
+    @media (max-width: 900px) {
+        .contact { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+        .letter__row { grid-template-columns: 1fr; }
+        .letter__sent { right: 0; }
+    }
+</style>

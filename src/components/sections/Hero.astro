@@ -1,0 +1,259 @@
+---
+import { profile, currentRole, visibleProjects, moreProjects, hackathons, certifications, md } from '../../data/profile';
+import ProofEngine from '../comic/ProofEngine.astro';
+
+const stats = [
+    { n: visibleProjects.length, suffix: moreProjects ? '+' : '', label: 'projects shipped', href: '#projects' },
+    { n: hackathons.length, suffix: '', label: 'hackathons', href: '#projects' },
+    { n: certifications.length, suffix: '', label: 'certifications', href: '#skills' }
+];
+---
+<section class="cover-wrap" id="top" aria-labelledby="cover-title">
+    <div class="wrap">
+        <div class="cover" data-parallax>
+            <!-- background layers -->
+            <div class="cover__bg" aria-hidden="true">
+                <div class="cover__rays" data-depth="-0.15"></div>
+                <div class="cover__dots" data-depth="-0.08"></div>
+            </div>
+            <svg class="cover__web" viewBox="0 0 120 120" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.2">
+                    <path d="M0 0 L120 30 M0 0 L95 70 M0 0 L60 110 M0 0 L22 120" />
+                    <path d="M30 7.5 Q22 18 23.5 17.5 Q16 27 15 32 Q10 33 5.5 27.5" />
+                    <path d="M60 15 Q45 33 47.5 35 Q34 52 30 55 Q20 60 11 55" />
+                    <path d="M90 22.5 Q70 50 71 52.5 Q52 78 45 82.5 Q30 90 16.5 82.5" />
+                </g>
+            </svg>
+
+            <div class="cover__band" aria-hidden="true">
+                <span class="cover__band-mid">Zero-knowledge, protocols and smart contracts</span>
+                <span>Issue No. 04</span>
+            </div>
+
+            <div class="cover__grid">
+                <div class="cover__copy" data-depth="0.12">
+                    <h1 class="cover__title" id="cover-title">
+                        <span class="cover__line" data-text={profile.firstName}>{profile.firstName}</span>
+                        <span class="cover__line cover__line--2" data-text={profile.lastName}>{profile.lastName}</span>
+                    </h1>
+                    <ul class="cover__roles">
+                        {profile.roles.map((r, i) => <li class="caption" style={`--rot:${i ? 1.5 : -1.5}deg`}>{r}</li>)}
+                    </ul>
+                    <p class="cover__intro panel" set:html={md(profile.intro)} />
+                    <div class="cover__ctas">
+                        <a href="#projects" class="btn btn-red">View projects</a>
+                        <a href="#contact" class="btn">Contact me</a>
+                    </div>
+                </div>
+
+                <div class="cover__art" data-depth="0.28">
+                    <ProofEngine />
+                    {currentRole && (
+                        <a class="burst burst--red cover__burst" href={currentRole.orgUrl} target="_blank" rel="noopener" data-depth="0.5">
+                            <span>Now at<br /><b>{currentRole.org}</b></span>
+                        </a>
+                    )}
+                </div>
+            </div>
+
+            <ul class="cover__stats">
+                {stats.map((s) => (
+                    <li>
+                        <a href={s.href}>
+                            <b><span data-count={s.n}>{s.n}</span>{s.suffix}</b>
+                            <span>{s.label}</span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </div>
+</section>
+
+<style>
+    .cover-wrap { padding: clamp(40px, 6vw, 72px) 0 clamp(40px, 6vw, 64px); }
+
+    .cover {
+        --mx: 0; --my: 0;
+        position: relative;
+        border: 4px solid var(--ink);
+        box-shadow: 12px 12px 0 var(--ink);
+        background: var(--blue);
+        color: #fff;
+        overflow: visible;
+        isolation: isolate;
+        transform-style: preserve-3d;
+        perspective: 1400px;
+    }
+
+    /* Cover swings open on its spine on first visit (scripts/intro.ts).
+       Hidden only while .cover-intro is set; an inline fallback clears it after 2s. */
+    :global(.cover-intro) .cover { opacity: 0; }
+
+    .cover__bg { position: absolute; inset: 0; overflow: hidden; z-index: -1; }
+    .cover__rays, .cover__dots { position: absolute; inset: -24px; }
+    .cover__rays {
+        background: repeating-conic-gradient(from 0deg at 72% 45%, rgba(255, 255, 255, .09) 0deg 6deg, transparent 6deg 14deg);
+    }
+    .cover__dots {
+        background: radial-gradient(circle, rgba(10, 20, 50, .5) 1.8px, transparent 2.3px) 0 0 / 9px 9px;
+        mask-image: radial-gradient(ellipse at 72% 45%, transparent 25%, #000 85%);
+    }
+
+    .cover__web {
+        position: absolute;
+        top: 0; left: 0;
+        width: 110px;
+        color: rgba(255, 255, 255, .28);
+        pointer-events: none;
+    }
+
+    .cover__band {
+        display: flex;
+        justify-content: flex-end;
+        gap: 28px;
+        padding: 8px 16px 6px;
+        background: var(--ink);
+        color: var(--yellow);
+        font-family: var(--f-head);
+        font-size: .85rem;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+    }
+    .cover__band-mid { color: var(--paper); }
+
+    .cover__grid {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: clamp(16px, 3vw, 40px);
+        padding: clamp(22px, 3.5vw, 44px) clamp(18px, 3.5vw, 48px) 28px;
+        align-items: center;
+    }
+
+    [data-depth] {
+        transform: translate3d(calc(var(--mx) * var(--d, 0) * 30px), calc(var(--my) * var(--d, 0) * 30px), 0);
+        transition: transform .5s var(--ease-out);
+    }
+    [data-depth="0.12"] { --d: .12; }
+    [data-depth="0.28"] { --d: .28; }
+    [data-depth="0.5"] { --d: .5; }
+    [data-depth="-0.15"] { --d: -.15; }
+    [data-depth="-0.08"] { --d: -.08; }
+
+    /* Title: frame-breaking, extruded print */
+    .cover__title {
+        display: flex;
+        flex-direction: column;
+        margin-top: calc(-1 * clamp(40px, 7vw, 96px));
+        font-family: var(--f-sfx);
+        font-weight: 400;
+        font-size: var(--t-cover);
+        line-height: .84;
+        letter-spacing: .015em;
+        text-transform: uppercase;
+    }
+    .cover__line {
+        position: relative;
+        display: inline-block;
+        width: fit-content;
+        color: var(--yellow);
+        -webkit-text-stroke: 4px var(--ink);
+        paint-order: stroke fill;
+        text-shadow:
+            1px 1px 0 var(--red-deep), 2px 2px 0 var(--red-deep), 3px 3px 0 var(--red-deep),
+            4px 4px 0 var(--red-deep), 5px 5px 0 var(--red-deep), 6px 6px 0 var(--red-deep),
+            7px 7px 0 var(--red-deep), 8px 8px 0 var(--red-deep), 9px 9px 0 var(--ink),
+            10px 10px 0 var(--ink), 11px 11px 0 var(--ink);
+        transform: rotate(-3deg);
+    }
+    .cover__line--2 {
+        color: #fff;
+        margin-left: clamp(24px, 5vw, 72px);
+        transform: rotate(-3deg);
+    }
+    /* halftone highlight inside the letters */
+    .cover__line::after {
+        content: attr(data-text);
+        position: absolute;
+        inset: 0;
+        color: transparent;
+        -webkit-text-stroke: 0;
+        text-shadow: none;
+        background: radial-gradient(circle, rgba(215, 38, 61, .55) 1.4px, transparent 1.9px) 0 0 / 6px 6px;
+        -webkit-background-clip: text;
+        background-clip: text;
+        mask-image: linear-gradient(180deg, transparent 45%, #000 95%);
+        pointer-events: none;
+    }
+
+    .cover__roles {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 26px 0 18px;
+    }
+    .cover__roles .caption {
+        color: var(--ink);
+        font-weight: 700;
+        transform: rotate(var(--rot));
+    }
+    .cover__intro {
+        max-width: 46ch;
+        color: var(--ink);
+        font-size: 1.05rem;
+        padding: 14px 18px;
+        box-shadow: 5px 5px 0 var(--ink);
+    }
+    .cover__ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+
+    .cover__art { position: relative; }
+    .cover__burst {
+        position: absolute;
+        top: -8%;
+        right: -6%;
+        font-size: clamp(1.1rem, 2vw, 1.5rem);
+        text-decoration: none;
+        rotate: 10deg;
+        transition: scale .3s var(--ease-pop);
+    }
+    .cover__burst b { font-weight: 400; font-size: 1.5em; }
+    .cover__burst:hover { scale: 1.08; }
+
+    .cover__stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 4px solid var(--ink);
+        background: var(--paper);
+        color: var(--ink);
+    }
+    .cover__stats li + li { border-left: var(--line) solid var(--ink); }
+    .cover__stats a {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        padding: 14px clamp(14px, 2.5vw, 28px);
+        text-decoration: none;
+        transition: background .2s;
+    }
+    .cover__stats a:hover { background: var(--yellow-soft); }
+    .cover__stats b {
+        font-family: var(--f-head);
+        font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+        line-height: 1;
+        color: var(--red);
+    }
+    .cover__stats span:not([data-count]) { font-weight: 600; font-size: .95rem; }
+
+    @media (max-width: 860px) {
+        .cover__grid { grid-template-columns: 1fr; }
+        .cover__art { max-width: 380px; margin: 8px auto 0; width: 100%; }
+        .cover__band-mid { display: none; }
+    }
+    @media (max-width: 560px) {
+        .cover__stats { grid-template-columns: 1fr; }
+        .cover__stats li + li { border-left: 0; border-top: var(--line-thin) solid var(--ink); }
+        .cover__stats a { padding-block: 10px; }
+        .cover__line { -webkit-text-stroke-width: 3px; }
+        .cover { box-shadow: 7px 7px 0 var(--ink); }
+    }
+</style>

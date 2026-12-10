@@ -1,0 +1,91 @@
+---
+import { socials, profile, enabledSections } from '../../data/profile';
+import { icons } from '../../data/icons';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+    <div class="wrap footer__grid">
+        <div class="footer__brand">
+            <p class="footer__name">{profile.name}</p>
+            <p class="footer__roles">{profile.roles.join(' and ')}, based in {profile.location}.</p>
+        </div>
+        <nav class="footer__nav" aria-label="Footer">
+            {enabledSections.map((s) => <a href={`#${s.id}`}>{s.nav}</a>)}
+        </nav>
+        <ul class="footer__socials">
+            {socials.map((s) => (
+                <li><a href={s.url} aria-label={s.label} {...(s.id === 'email' ? {} : { target: '_blank', rel: 'noopener' })}><Fragment set:html={icons[s.id]} /></a></li>
+            ))}
+        </ul>
+    </div>
+    <div class="wrap footer__base">
+        <span>© {year} {profile.name}</span>
+        <span class="caption caption--tiny footer__wink">Yes, you scrolled all the way down. Respect.</span>
+        <span class="footer__tbc">To be continued…</span>
+    </div>
+</footer>
+
+<style>
+    .footer {
+        position: relative;
+        background: var(--ink);
+        color: var(--paper);
+        padding: 56px 0 28px;
+        border-top: var(--line) solid var(--ink);
+    }
+    .footer::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--dots-night);
+        pointer-events: none;
+    }
+    .footer__grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.4fr 2fr auto;
+        gap: 28px;
+        align-items: start;
+    }
+    .footer__name {
+        font-family: var(--f-head);
+        font-size: 2rem;
+        text-transform: uppercase;
+        line-height: 1;
+        color: var(--yellow);
+    }
+    .footer__roles { margin-top: 8px; color: #cfc6b2; font-size: .95rem; max-width: 34ch; }
+    .footer__nav { display: flex; flex-wrap: wrap; gap: 6px 18px; padding-top: 6px; }
+    .footer__nav a { text-decoration: none; font-weight: 600; color: #e6dcc4; }
+    .footer__nav a:hover { color: var(--yellow); text-decoration: underline; text-underline-offset: 4px; }
+    .footer__socials { display: flex; gap: 10px; }
+    .footer__socials a {
+        display: grid;
+        place-items: center;
+        width: 42px; height: 42px;
+        background: var(--paper);
+        color: var(--ink);
+        border: var(--line-thin) solid var(--paper);
+        transition: transform .2s var(--ease-pop), background .2s;
+    }
+    .footer__socials a:hover { transform: translateY(-4px) rotate(-6deg); background: var(--yellow); }
+    .footer__socials :global(svg) { width: 20px; height: 20px; }
+    .footer__base {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px dashed rgba(241, 230, 204, .25);
+        font-size: .85rem;
+        color: #b8af9b;
+    }
+    .footer__wink { color: var(--ink); transform: rotate(-1.5deg); }
+    .footer__tbc { font-family: var(--f-sfx); font-size: 1.3rem; letter-spacing: .06em; color: var(--yellow); }
+    @media (max-width: 820px) {
+        .footer__grid { grid-template-columns: 1fr; }
+    }
+</style>

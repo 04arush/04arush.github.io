@@ -1,0 +1,121 @@
+---
+import SectionHead from '../comic/SectionHead.astro';
+import Skyline from '../comic/Skyline.astro';
+import { experience, md } from '../../data/profile';
+import { icons } from '../../data/icons';
+---
+<section class="section xp-section" id="experience" aria-labelledby="experience-title">
+    <div class="xp-sky" aria-hidden="true"><span class="xp-moon"></span></div>
+    <div class="wrap">
+        <SectionHead id="experience" title="Experience" night />
+        {experience.map((x) => (
+            <article class="xp">
+                <header class="panel xp__card" data-reveal>
+                    {!x.end && <span class="stamp xp__stamp" style="--rot:6deg">Current</span>}
+                    <p class="xp__dates">{x.start} – {x.end ?? 'Present'}</p>
+                    <h3 class="xp__role">{x.role}</h3>
+                    <p class="xp__org">
+                        {x.orgUrl
+                            ? <a href={x.orgUrl} target="_blank" rel="noopener">{x.org}<Fragment set:html={icons.ext} /></a>
+                            : x.org}
+                    </p>
+                    <p class="xp__meta">{x.meta.join(', ')}</p>
+                    <ul class="chips xp__stack" aria-label="Tech used">
+                        {x.stack.map((t) => <li class="chip">{t}</li>)}
+                    </ul>
+                </header>
+                <ul class="xp__points">
+                    {x.points.map((p, i) => (
+                        <li class="panel panel--night xp__point" data-reveal style={`--i:${i + 1}`}>
+                            <p set:html={md(p)} />
+                        </li>
+                    ))}
+                </ul>
+            </article>
+        ))}
+    </div>
+    <Skyline />
+</section>
+
+<style>
+    .xp-section {
+        background: var(--night);
+        background-image: var(--dots-night), linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%);
+        color: var(--night-ink);
+        border-block: 4px solid var(--ink);
+        padding-bottom: clamp(140px, 18vw, 220px);
+        overflow: hidden;
+    }
+    .xp-sky { position: absolute; inset: 0; pointer-events: none; }
+    .xp-moon {
+        position: absolute;
+        top: 22px;
+        right: 4%;
+        width: clamp(56px, 7vw, 92px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #fff6d6, #e9d9a8 60%, #cdb97f);
+        box-shadow: 0 0 60px 10px rgba(255, 240, 200, .15);
+        opacity: .9;
+    }
+    .xp-moon::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(120, 100, 60, .35) 1.2px, transparent 1.7px) 0 0 / 6px 6px;
+    }
+
+    .xp {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(260px, 1fr) 1.6fr;
+        gap: var(--gutter);
+        align-items: start;
+    }
+    .xp__card {
+        position: sticky;
+        top: calc(var(--header-h) + 24px);
+        color: var(--ink);
+        box-shadow: 8px 8px 0 #000;
+    }
+    .xp__stamp { position: absolute; top: 16px; right: 14px; animation: stamp-pulse 2.4s infinite; }
+    @keyframes stamp-pulse { 50% { opacity: .55; } }
+    .xp__dates { font-family: var(--f-mono); font-size: .82rem; font-weight: 700; color: var(--red); }
+    .xp__role {
+        font-family: var(--f-head);
+        font-size: clamp(1.8rem, 3vw, 2.3rem);
+        line-height: 1.05;
+        text-transform: uppercase;
+        margin-top: 6px;
+    }
+    .xp__org { font-weight: 700; font-size: 1.15rem; margin-top: 2px; }
+    .xp__org a { display: inline-flex; align-items: center; gap: 6px; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .xp__org :global(.i-ext) { width: 11px; height: 11px; }
+    .xp__meta { color: var(--ink-soft); font-size: .92rem; margin-top: 4px; }
+    .xp__stack { margin-top: 16px; }
+
+    .xp__points { display: grid; gap: var(--gutter); }
+    .xp__point {
+        font-size: 1.08rem;
+        line-height: 1.65;
+        box-shadow: 8px 8px 0 #000;
+        border-color: #000;
+        padding-left: clamp(22px, 3vw, 34px);
+    }
+    .xp__point::before {
+        content: '';
+        position: absolute;
+        left: 0; top: 0; bottom: 0;
+        width: 8px;
+        background: var(--yellow);
+        border-right: var(--line-thin) solid #000;
+    }
+    .xp__point:nth-child(2) { margin-left: clamp(0px, 3vw, 36px); }
+    .xp__point:nth-child(3) { margin-left: clamp(0px, 1.5vw, 18px); }
+
+    @media (max-width: 860px) {
+        .xp { grid-template-columns: 1fr; }
+        .xp__card { position: relative; top: 0; }
+    }
+</style>

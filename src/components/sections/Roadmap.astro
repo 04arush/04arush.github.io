@@ -1,0 +1,130 @@
+---
+import SectionHead from '../comic/SectionHead.astro';
+import { visibleRoadmaps } from '../../data/profile';
+
+const STATUS = { done: 'Completed', ongoing: 'In progress', upcoming: 'Up next' } as const;
+// Open the track that has work in progress.
+const active = Math.max(0, visibleRoadmaps.findIndex((r) => r.phases.some((p) => p.status === 'ongoing')));
+const tracks = visibleRoadmaps.map((r) => ({ ...r, done: r.phases.filter((p) => p.status === 'done').length }));
+---
+<section class="section roadmap" id="roadmap" aria-labelledby="roadmap-title">
+    <div class="wrap">
+        <SectionHead id="roadmap" title="Roadmap" lede="What I've learned so far, what I'm learning now, and what's next." />
+
+        <div data-tabs data-reveal>
+            <div class="tab-list" role="tablist" aria-label="Learning tracks">
+                {tracks.map((t, i) => (
+                    <button type="button" class="tab" role="tab" id={`road-tab-${i}`} aria-controls={`road-panel-${i}`}
+                        aria-selected={i === active ? 'true' : 'false'} tabindex={i === active ? 0 : -1}>
+                        {t.short}<span class="tab__badge">{t.done}/{t.phases.length}</span>
+                    </button>
+                ))}
+            </div>
+
+            {tracks.map((t, i) => (
+                <div role="tabpanel" id={`road-panel-${i}`} aria-labelledby={`road-tab-${i}`} hidden={i !== active} tabindex="0" class="road">
+                    <div class="road__head">
+                        <h3 class="road__title">{t.track}</h3>
+                        <div class="road__progress">
+                            <ol class="meter" aria-hidden="true">
+                                {t.phases.map((p) => <li class={`meter__cell meter__cell--${p.status}`}></li>)}
+                            </ol>
+                            <p class="road__count">{t.done} of {t.phases.length} phases complete</p>
+                        </div>
+                    </div>
+                    <ol class="page">
+                        {t.phases.map((p, j) => (
+                            <li class={`panel phase phase--${p.status}`} style={`--tilt:${[-.4, .3, -.2, .4][j % 4]}deg`}>
+                                <span class="phase__no"><span class="sr-only">Phase </span>{j + 1}</span>
+                                <span class:list={['stamp', 'phase__stamp', { 'stamp--blue': p.status === 'done', 'stamp--ink': p.status === 'upcoming' }]}
+                                    style={`--rot:${j % 2 ? 4 : -4}deg`}>{STATUS[p.status]}</span>
+                                <h4 class="phase__title">{p.title}</h4>
+                                <p class="phase__desc">{p.desc}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .road:focus-visible { outline-offset: 8px; }
+    .road__head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 14px 28px;
+        margin-bottom: 30px;
+    }
+    .road__title { font-family: var(--f-head); font-size: clamp(1.5rem, 2.6vw, 2rem); text-transform: uppercase; line-height: 1.1; }
+    .road__progress { display: grid; gap: 8px; justify-items: end; }
+    .road__count { font-weight: 700; color: var(--ink-soft); font-size: .95rem; }
+
+    /* Segmented progress strip: one inked cell per phase */
+    .meter { display: flex; gap: 5px; }
+    .meter__cell {
+        width: 34px;
+        height: 18px;
+        border: var(--line-thin) solid var(--ink);
+        background: var(--panel);
+        transform: skewX(-14deg);
+    }
+    .meter__cell--done { background: var(--blue); background-image: var(--dots-ink); }
+    .meter__cell--ongoing { background: repeating-linear-gradient(-45deg, var(--yellow) 0 5px, var(--red) 5px 8px); }
+    .meter__cell--upcoming { border-style: dashed; }
+
+    /* A comic page: numbered panels read left to right */
+    .page {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: calc(var(--gutter) + 10px);
+    }
+    .phase {
+        display: flex;
+        flex-direction: column;
+        padding-top: 44px;
+        rotate: var(--tilt);
+        transition: rotate .3s var(--ease-pop), translate .3s var(--ease-pop), box-shadow .3s;
+    }
+    .phase:hover { rotate: 0deg; translate: -3px -3px; box-shadow: 9px 9px 0 var(--ink); }
+    .phase__no {
+        position: absolute;
+        top: -3px;
+        left: -3px;
+        display: grid;
+        place-items: center;
+        min-width: 40px;
+        height: 36px;
+        padding: 0 8px;
+        background: var(--ink);
+        color: var(--panel);
+        font-family: var(--f-head);
+        font-size: 1.2rem;
+    }
+    .phase__stamp { position: absolute; top: 12px; right: 14px; font-size: .72rem; }
+    .phase__title {
+        font-family: var(--f-head);
+        font-size: 1.3rem;
+        line-height: 1.15;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+    .phase__desc { font-size: .95rem; line-height: 1.55; color: var(--ink-soft); }
+
+    .phase--done .phase__no { background: var(--blue); color: #fff; }
+
+    .phase--ongoing { background: var(--yellow); background-image: var(--dots-red); }
+    .phase--ongoing .phase__no { background: var(--red); color: #fff; }
+    .phase--ongoing .phase__desc { background: var(--panel); border: var(--line-thin) solid var(--ink); padding: 8px 10px; color: var(--ink); }
+
+    .phase--upcoming { border-style: dashed; box-shadow: none; background: transparent; }
+    .phase--upcoming .phase__no { background: var(--paper); color: var(--ink); border: var(--line-thin) dashed var(--ink); }
+
+    @media (max-width: 560px) {
+        .road__progress { justify-items: start; }
+        .meter__cell { width: 26px; }
+    }
+</style>

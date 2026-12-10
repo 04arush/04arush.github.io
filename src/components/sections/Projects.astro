@@ -1,0 +1,252 @@
+---
+import SectionHead from '../comic/SectionHead.astro';
+import { visibleProjects, hackathons, moreProjects, domains, domainLabel, isDomainVisible, md } from '../../data/profile';
+import { icons } from '../../data/icons';
+
+const SFX = ['Proven!', 'Ka-ching!', 'Zap!', 'Boom!', 'Thwip!', 'Wham!', 'Kapow!'];
+const TONES = ['', 'burst--red', 'burst--blue'];
+
+// Filter buttons: visible domains that actually have projects, in `domains` order.
+// "More on GitHub" fills the rest of the last 3-column row.
+const regular = visibleProjects.filter((p) => !p.featured).length;
+const moreSpan = (3 - (regular % 3)) % 3 || 3;
+
+const filters = domains
+    .filter((d) => d.visible)
+    .map((d) => ({ ...d, count: visibleProjects.filter((p) => p.domains.includes(d.id)).length }))
+    .filter((d) => d.count > 0);
+---
+<section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+        <SectionHead id="projects" title="Projects" lede="Selected work. Click any technology on a card to see every project that uses it." />
+
+        <div class="filters" id="projectFilters" data-reveal>
+            <div class="filters__row" role="group" aria-label="Filter projects by field">
+                <button type="button" class="tab" data-domain="" aria-pressed="true">All <span class="tab__badge">{visibleProjects.length}</span></button>
+                {filters.map((f) => (
+                    <button type="button" class="tab" data-domain={f.id} aria-pressed="false">{f.label} <span class="tab__badge">{f.count}</span></button>
+                ))}
+            </div>
+            <p class="filters__status" aria-live="polite">
+                <span id="projectCount">Showing all {visibleProjects.length} projects</span>
+                <button type="button" class="chip filters__clear" id="techClear" hidden></button>
+            </p>
+        </div>
+
+        <div class="projects" id="projectGrid">
+            {visibleProjects.map((p, i) => (
+                <article
+                    class:list={['panel', 'tilt', 'project', { 'project--featured': p.featured }]}
+                    data-tilt
+                    data-reveal
+                    style={`--i:${i % 3}`}
+                    data-domains={p.domains.join('|')}
+                    data-stack={p.stack.join('|')}
+                >
+                    <span class:list={['burst', 'sfx-pop', TONES[i % TONES.length]]} aria-hidden="true">{SFX[i % SFX.length]}</span>
+                    <div class="project__top">
+                        <span class="project__date">{p.date}</span>
+                        <span class="project__domains">
+                            {p.domains.filter(isDomainVisible).map((d) => <span class="stamp stamp--blue" style="--rot:-2deg">{domainLabel(d)}</span>)}
+                        </span>
+                    </div>
+                    <h3 class="project__title">
+                        {p.repo ? <a href={p.repo} target="_blank" rel="noopener">{p.title}</a> : p.title}
+                    </h3>
+                    <div class="project__body">
+                        <p class="project__summary">{p.summary}</p>
+                        <ul class="project__highlights">
+                            {p.highlights.map((h) => <li set:html={md(h)} />)}
+                        </ul>
+                    </div>
+                    <ul class="chips project__stack" aria-label={`${p.title} tech stack`}>
+                        {p.stack.map((t) => <li><button type="button" class="chip" data-tech={t} aria-pressed="false">{t}</button></li>)}
+                    </ul>
+                    <div class="project__links">
+                        {p.repo && <a href={p.repo} target="_blank" rel="noopener"><Fragment set:html={icons.github} />Code</a>}
+                        {p.live && <a href={p.live} target="_blank" rel="noopener"><Fragment set:html={icons.ext} />Live demo</a>}
+                    </div>
+                </article>
+            ))}
+
+            {moreProjects && (
+                <a class="panel project-more" href={moreProjects.url} target="_blank" rel="noopener" data-reveal style={`--i:2;--span:${moreSpan}`} id="projectMore">
+                    <span class="burst project-more__burst">And more…</span>
+                    <span class="project-more__label"><Fragment set:html={icons.github} />{moreProjects.label}</span>
+                </a>
+            )}
+        </div>
+        <p class="panel projects__empty" id="projectEmpty" hidden>No projects match these filters. <button type="button" class="btn" id="projectReset">Show all projects</button></p>
+
+        {hackathons.length > 0 && (
+            <>
+                <h3 class="sub-title" data-reveal>Hackathons</h3>
+                <div class="hacks">
+                    {hackathons.map((h, i) => (
+                        <article class="panel hack" data-reveal style={`--i:${i}`}>
+                            <span class="stamp hack__stamp" style={`--rot:${i ? 5 : -6}deg`}>{h.result}</span>
+                            <p class="hack__meta">{h.org}, {h.date}</p>
+                            <h4 class="hack__name">{h.name}</h4>
+                            <p set:html={md(h.desc)} />
+                        </article>
+                    ))}
+                </div>
+            </>
+        )}
+    </div>
+</section>
+
+<style>
+    .filters {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px 24px;
+        margin-bottom: 30px;
+    }
+    .filters__row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .filters :global(.tab[aria-pressed="true"]) {
+        background: var(--ink);
+        color: var(--panel);
+        transform: translate(3px, 3px);
+        box-shadow: 1px 1px 0 var(--ink);
+    }
+    .filters__status { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink-soft); }
+    .filters__clear { background: var(--yellow); }
+
+    .projects {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-flow: dense;
+        gap: calc(var(--gutter) + 8px);
+    }
+    .project {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    /* Featured: full row, story on the left, highlights as a stacked strip on the right */
+    .project--featured {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "top hl" "title hl" "summary hl" "stack hl" "links hl";
+        grid-template-rows: auto auto auto 1fr auto;
+        column-gap: clamp(20px, 3vw, 40px);
+        row-gap: 12px;
+    }
+    .project--featured .project__body { display: contents; }
+    .project--featured .project__top { grid-area: top; }
+    .project--featured .project__title { grid-area: title; font-size: clamp(1.8rem, 3vw, 2.4rem); }
+    .project--featured .project__summary { grid-area: summary; font-size: 1.08rem; }
+    .project--featured .project__stack { grid-area: stack; align-self: end; }
+    .project--featured .project__links { grid-area: links; }
+    .project--featured .project__highlights {
+        grid-area: hl;
+        align-content: center;
+        gap: 12px;
+        font-size: .98rem;
+    }
+    .project--featured .project__highlights li {
+        padding: 12px 14px 12px 16px;
+        border: var(--line-thin) solid var(--ink);
+        background: #fff;
+        box-shadow: 3px 3px 0 var(--ink);
+    }
+    .project--featured .project__highlights li:nth-child(2) { rotate: .5deg; margin-left: 14px; }
+    .project--featured .project__highlights li::before { display: none; }
+    .project-more { grid-column: span var(--span, 1); }
+
+    .project__top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .project__date { font-family: var(--f-mono); font-size: .78rem; font-weight: 700; color: var(--red); }
+    .project__domains { display: flex; gap: 8px; flex-wrap: wrap; }
+    .project__domains .stamp { font-size: .68rem; }
+
+    .project__title {
+        font-family: var(--f-head);
+        font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+        line-height: 1.05;
+        text-transform: uppercase;
+        letter-spacing: .01em;
+        transform: translateZ(30px);
+    }
+    .project__title a { text-decoration: none; background: linear-gradient(var(--yellow), var(--yellow)) 0 92% / 0 40% no-repeat; transition: background-size .3s var(--ease-out); }
+    .project__title a:hover { background-size: 100% 40%; }
+
+    .project__summary { font-weight: 600; line-height: 1.55; }
+    .project__highlights { display: grid; gap: 7px; font-size: .93rem; line-height: 1.5; color: var(--ink-soft); }
+    .project:not(.project--featured) .project__highlights { margin-top: 10px; }
+    .project__highlights li { position: relative; padding-left: 18px; }
+    .project__highlights li::before {
+        content: '';
+        position: absolute;
+        left: 2px; top: .55em;
+        width: 8px; height: 8px;
+        background: var(--red);
+        border: 1.5px solid var(--ink);
+        transform: rotate(45deg);
+    }
+    .project__highlights :global(b) { color: var(--ink); }
+
+    .project__stack { margin-top: auto; padding-top: 6px; }
+    .project__links {
+        display: flex;
+        gap: 18px;
+        padding-top: 12px;
+        border-top: var(--line-thin) dashed rgba(22, 20, 18, .35);
+    }
+    .project__links a { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .92rem; text-underline-offset: 3px; }
+    .project__links :global(svg) { width: 16px; height: 16px; }
+    .project__links a:hover { color: var(--red); }
+
+    .project-more {
+        display: grid;
+        place-items: center;
+        gap: 16px;
+        align-content: center;
+        min-height: 220px;
+        background-color: var(--yellow);
+        background-image:
+            radial-gradient(circle at 50% 45%, var(--yellow) 0 18%, transparent 46%),
+            repeating-conic-gradient(from 0deg at 50% 45%, rgba(215, 38, 61, .22) 0deg 5deg, transparent 5deg 13deg),
+            var(--dots-red);
+        text-decoration: none;
+        transition: transform .3s var(--ease-pop), box-shadow .3s;
+    }
+    .project-more:hover { transform: translate(-3px, -3px) rotate(-1deg); box-shadow: var(--shadow-lg); }
+    .project-more__burst { font-size: 1.6rem; --burst-bg: #fff; }
+    .project-more__label {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--panel);
+        border: var(--line) solid var(--ink);
+        padding: 8px 14px;
+        font-weight: 700;
+    }
+    .project-more__label :global(svg) { width: 18px; height: 18px; }
+
+    .projects__empty { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 10px; font-weight: 600; }
+
+    .hacks { display: grid; grid-template-columns: repeat(2, 1fr); gap: calc(var(--gutter) + 8px); }
+    .hack { padding-right: clamp(20px, 3vw, 30px); }
+    .hack__stamp { position: absolute; top: 18px; right: 18px; font-size: .95rem; }
+    .hack__meta { font-family: var(--f-mono); font-size: .78rem; font-weight: 700; color: var(--red); }
+    .hack__name {
+        font-family: var(--f-head);
+        font-size: 1.6rem;
+        text-transform: uppercase;
+        line-height: 1.1;
+        margin: 4px 0 10px;
+        padding-right: 150px;
+    }
+
+    @media (max-width: 1000px) {
+        .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .project-more { grid-column: span 1; }
+    }
+    @media (max-width: 700px) {
+        .projects, .hacks { grid-template-columns: 1fr; }
+        .project--featured { grid-template-columns: 1fr; grid-template-areas: "top" "title" "summary" "hl" "stack" "links"; grid-template-rows: none; }
+        .hack__name { padding-right: 0; margin-top: 40px; }
+    }
+</style>

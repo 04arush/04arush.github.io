@@ -1,0 +1,146 @@
+/* ── Base ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background-color: var(--paper);
+    background-image: var(--dots-ink);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: var(--t-base);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Paper grain: fixed overlay so it never repaints with scroll */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: .22;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img, svg { display: block; max-width: 100%; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+a { color: inherit; }
+b, strong { font-weight: 700; }
+code {
+    font-family: var(--f-mono);
+    font-size: .88em;
+    background: rgba(22, 20, 18, .08);
+    padding: .05em .35em;
+    border-radius: 3px;
+}
+ul, ol { list-style: none; }
+[hidden] { display: none !important; }
+
+.wrap {
+    width: min(var(--wrap), 100% - 2 * clamp(16px, 4vw, 40px));
+    margin-inline: auto;
+}
+
+.sr-only {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: absolute;
+    left: 12px; top: -60px;
+    z-index: 200;
+    background: var(--yellow);
+    border: var(--line) solid var(--ink);
+    padding: 8px 14px;
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
+}
+.skip-link:focus { top: 12px; }
+
+:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+}
+
+::selection { background: var(--yellow); color: var(--ink); }
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.btn {
+    --b-bg: var(--panel);
+    --b-fg: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: .55em;
+    padding: .7em 1.35em .65em;
+    font-family: var(--f-head);
+    font-size: 1.1rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--b-fg);
+    background: var(--b-bg);
+    border: var(--line) solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    transition: transform .12s var(--ease-out), box-shadow .12s var(--ease-out);
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+.btn svg { width: 1em; height: 1em; }
+.btn-red { --b-bg: var(--red); --b-fg: #fff; }
+.btn-yellow { --b-bg: var(--yellow); }
+.btn-blue { --b-bg: var(--blue); --b-fg: #fff; }
+
+/* ── Chips ───────────────────────────────────────────────── */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .35em;
+    font-family: var(--f-mono);
+    font-size: .76rem;
+    font-weight: 600;
+    line-height: 1.2;
+    padding: .35em .6em;
+    border: var(--line-thin) solid var(--ink);
+    background: var(--panel);
+    color: var(--ink);
+    white-space: nowrap;
+}
+button.chip { transition: background .15s, transform .12s; }
+button.chip:hover { background: var(--yellow-soft); }
+button.chip[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+
+/* ── Reveal (panels "print in") ─────────────────────────── */
+.js [data-reveal] {
+    opacity: 0;
+    transform: perspective(900px) translateY(26px) rotateX(10deg) scale(.98);
+    transform-origin: 50% 100%;
+    transition: opacity .55s var(--ease-out), transform .7s var(--ease-pop);
+    transition-delay: calc(var(--i, 0) * 70ms);
+}
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+        transition-delay: 0s !important;
+    }
+    .js [data-reveal] { opacity: 1; transform: none; }
+}
