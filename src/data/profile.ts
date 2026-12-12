@@ -255,7 +255,7 @@ export const skills: SkillGroup[] = [
         short: 'Tools',
         domains: ['fullstack'],
         core: ['TypeScript', 'Python', 'Linux / Shell', 'Git'],
-        more: ['Node.js', 'React', 'Next.js', 'Docker', 'Kubernetes', 'CI/CD', 'PostgreSQL', 'MongoDB', 'WebAssembly']
+        more: ['Node.js', 'React', 'Next.js', 'PostgreSQL', 'MongoDB', 'WebAssembly']
     },
     {
         group: 'Data Science & ML',
@@ -264,8 +264,13 @@ export const skills: SkillGroup[] = [
         core: ['Python', 'pandas', 'scikit-learn', 'SQL'],
         more: ['NumPy', 'Matplotlib', 'Seaborn', 'Statistics & probability', 'Model evaluation', 'FastAPI', 'Pydantic', 'REST APIs']
     },
-    // Hidden until ready:
-    { group: 'DevOps & Cloud', short: 'DevOps', domains: ['devops'], core: [], more: [], visible: false }
+    {
+        group: 'DevOps & Cloud',
+        short: 'DevOps',
+        domains: ['devops'],
+        core: ['Docker', 'GitHub Actions', 'Linux', 'Bash'],
+        more: ['Docker Compose', 'CI/CD pipelines', 'Networking', 'DNS / TLS', 'nginx', 'systemd', 'SSH', 'Kubernetes']
+    }
 ];
 
 export const certifications: Cert[] = [
@@ -327,8 +332,22 @@ export const roadmaps: Roadmap[] = [
             { title: 'Deployment & LLMOps', desc: 'Docker, CI/CD, and FastAPI services on Azure or AWS, monitored for latency, cost and quality.', status: 'upcoming' }
         ]
     },
-    // Placeholder: fill phases and set `visible: true` when started.
-    { track: 'DevOps & Infrastructure', short: 'DevOps', domain: 'devops', visible: false, phases: [] }
+    {
+        track: 'DevOps & Infrastructure',
+        short: 'DevOps',
+        domain: 'devops',
+        visible: true,
+        phases: [
+            { title: 'Linux & networking', desc: 'Processes, systemd, permissions and Bash scripting; TCP/IP, DNS, HTTP and TLS, SSH, reverse proxies and load balancers.', status: 'done' },
+            { title: 'Containers', desc: 'Docker multi-stage builds, image layers, Compose, registries, non-root images and health checks.', status: 'done' },
+            { title: 'CI/CD', desc: 'GitHub Actions pipelines that test, build, scan and deploy, with secrets, environments, caching and matrix builds.', status: 'done' },
+            { title: 'Cloud (AWS)', desc: 'IAM, VPC networking, EC2, ECS and Lambda, S3, managed databases and cost control.', status: 'ongoing' },
+            { title: 'Infrastructure as Code', desc: 'Terraform state, modules and per-environment configuration.', status: 'upcoming' },
+            { title: 'Kubernetes', desc: 'Pods, Deployments, Services, Ingress, ConfigMaps and Secrets, and Helm charts.', status: 'upcoming' },
+            { title: 'Observability', desc: 'Prometheus, Grafana, Loki and OpenTelemetry; alerting and SLOs.', status: 'upcoming' },
+            { title: 'Security & GitOps', desc: 'Vault and KMS secrets, Trivy scanning, least-privilege IAM, Argo CD, and blue/green and canary releases.', status: 'upcoming' }
+        ]
+    }
 ];
 
 // Freelance offerings. Shown only when `enabled` is true AND the 'services' section is enabled.
