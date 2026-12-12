@@ -67,7 +67,7 @@ export const domains: Domain[] = [
     { id: 'smart-contracts', label: 'Smart Contracts', visible: true },
     { id: 'protocol', label: 'Protocol', visible: true },
     // Coming later: flip `visible` when there's work to show.
-    { id: 'rag', label: 'RAG & AI', visible: false },
+    { id: 'rag', label: 'Data & RAG', visible: false },
     { id: 'devops', label: 'DevOps', visible: false },
     { id: 'fullstack', label: 'Full-Stack', visible: false },
     { id: 'freelance', label: 'Freelance', visible: false }
@@ -257,8 +257,14 @@ export const skills: SkillGroup[] = [
         core: ['TypeScript', 'Python', 'Linux / Shell', 'Git'],
         more: ['Node.js', 'React', 'Next.js', 'Docker', 'Kubernetes', 'CI/CD', 'PostgreSQL', 'MongoDB', 'WebAssembly']
     },
+    {
+        group: 'Data Science & ML',
+        short: 'Data Science',
+        domains: ['rag'],
+        core: ['Python', 'pandas', 'scikit-learn', 'SQL'],
+        more: ['NumPy', 'Matplotlib', 'Seaborn', 'Statistics & probability', 'Model evaluation', 'FastAPI', 'Pydantic', 'REST APIs']
+    },
     // Hidden until ready:
-    { group: 'RAG & AI', short: 'RAG & AI', domains: ['rag'], core: [], more: [], visible: false },
     { group: 'DevOps & Cloud', short: 'DevOps', domains: ['devops'], core: [], more: [], visible: false }
 ];
 
@@ -302,8 +308,26 @@ export const roadmaps: Roadmap[] = [
             { title: 'zkVMs & recursive proofs', desc: 'zkVM architecture (RISC Zero, SP1), recursion and proof compression.', status: 'upcoming' }
         ]
     },
-    // Placeholders: fill phases and set `visible: true` when started.
-    { track: 'RAG & Applied AI', short: 'RAG & AI', domain: 'rag', visible: false, phases: [] },
+    {
+        track: 'Decision Science & RAG Engineering',
+        short: 'Data & RAG',
+        domain: 'rag',
+        visible: true,
+        phases: [
+            { title: 'Python for data', desc: 'pandas, NumPy, Matplotlib and Seaborn for analysis; Pydantic and FastAPI for services.', status: 'done' },
+            { title: 'Statistics & probability', desc: 'Probability, distributions, sampling and statistical inference.', status: 'done' },
+            { title: 'Machine learning', desc: 'scikit-learn, supervised and unsupervised models, validation and evaluation metrics.', status: 'done' },
+            { title: 'Data structures & algorithms', desc: 'Arrays, hash maps, strings, sorting and searching, two pointers, sliding windows, trees, graphs and complexity.', status: 'ongoing' },
+            { title: 'Experimentation & causal inference', desc: 'A/B test design, power analysis, hypothesis testing, and causal methods such as difference-in-differences.', status: 'upcoming' },
+            { title: 'Forecasting & decision analytics', desc: 'Time-series forecasting, metric and KPI design, cost-benefit analysis and turning results into recommendations.', status: 'upcoming' },
+            { title: 'LLM & embedding fundamentals', desc: 'Tokens, context windows, prompting and structured outputs; embeddings, cosine similarity and chunking strategies.', status: 'upcoming' },
+            { title: 'Retrieval & vector search', desc: 'FAISS, Chroma and pgvector; BM25, hybrid search and reranking; recall@k, MRR and nDCG.', status: 'upcoming' },
+            { title: 'RAG pipelines & evaluation', desc: 'LangChain pipelines, generation metrics, golden test sets, regression testing with pytest and failure analysis.', status: 'upcoming' },
+            { title: 'Agents, security & observability', desc: 'Tool-calling agents, prompt injection defences, access control, and tracing with LangSmith and Langfuse.', status: 'upcoming' },
+            { title: 'Deployment & LLMOps', desc: 'Docker, CI/CD, and FastAPI services on Azure or AWS, monitored for latency, cost and quality.', status: 'upcoming' }
+        ]
+    },
+    // Placeholder: fill phases and set `visible: true` when started.
     { track: 'DevOps & Infrastructure', short: 'DevOps', domain: 'devops', visible: false, phases: [] }
 ];
 
