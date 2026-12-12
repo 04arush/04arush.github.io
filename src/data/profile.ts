@@ -10,6 +10,7 @@
  *   • Freelance: fill `services.items`, set `services.enabled = true`,
  *     and set `enabled: true` on the 'services' entry in `sections`.
  *   • New roadmap track: set `visible: true` on it in `roadmaps`.
+ *   • Flagship projects: set `flagship: true` on the ones to show first.
  *   • Extra resume: add a line to `site.resumes` and drop the PDF in /public.
  *
  *  Text fields accept **bold** for emphasis.
@@ -33,7 +34,8 @@ export interface Project {
     stack: string[];
     repo?: string;
     live?: string;
-    featured?: boolean;
+    featured?: boolean; // full-width card
+    flagship?: boolean; // shown in the default "Flagships" view; keep it a mix across fields
     visible?: boolean; // default true
 }
 
@@ -135,6 +137,7 @@ export const projects: Project[] = [
         title: 'Proof of Solvency',
         date: 'Aug – Sep 2026',
         domains: ['zk', 'protocol'],
+        flagship: true,
         featured: true,
         repo: 'https://github.com/04arush/ZK-Proof-of-Solvency',
         summary: "A custodian proves its reserves cover every user's balance, and each user can check they're included, without anyone's balance being revealed.",
@@ -149,6 +152,7 @@ export const projects: Project[] = [
         title: 'Batch Auction Exchange',
         date: 'Oct 2026',
         domains: ['smart-contracts'],
+        flagship: true,
         featured: true,
         repo: 'https://github.com/04arush/Batch-Auction-Exchange',
         summary: 'An on-chain exchange that collects signed orders per epoch and settles every trade at once, at one fair clearing price the contract computes itself.',
@@ -163,6 +167,7 @@ export const projects: Project[] = [
         title: 'ZK Undercollateralized Lending',
         date: 'Mar – Apr 2026',
         domains: ['zk', 'smart-contracts'],
+        flagship: true,
         repo: 'https://github.com/04arush/ZK-Powered-Uncollateralized-Lending-Protocol',
         summary: 'Borrow with 50% collateral instead of 150% by proving your credit score and income clear the bar, without revealing either number.',
         highlights: [
@@ -242,8 +247,8 @@ export const skills: SkillGroup[] = [
         group: 'Protocol, ZK & Cryptography',
         short: 'Protocol & ZK',
         domains: ['zk', 'protocol'],
-        core: ['Rust', 'Go', 'Noir', 'Circom', 'Cosmos SDK'],
-        more: ['Barretenberg / UltraHonk', 'Groth16', 'arkworks', 'STARKs', 'PLONK', 'zkVMs', 'Tokio', 'Alloy', 'Consensus', 'Merkle Sum Trees', 'Poseidon / Pedersen', 'P2P networking']
+        core: ['Rust', 'Go', 'Noir', 'Cosmos SDK'],
+        more: ['Circom', 'Barretenberg / UltraHonk', 'Groth16', 'arkworks', 'STARKs', 'PLONK', 'zkVMs', 'Tokio', 'Alloy', 'Consensus', 'Merkle Sum Trees', 'Poseidon / Pedersen', 'P2P networking']
     },
     {
         group: 'Languages & Tools',

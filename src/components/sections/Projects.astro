@@ -15,6 +15,14 @@ const filters = domains
     .filter((d) => d.visible)
     .map((d) => ({ ...d, count: visibleProjects.filter((p) => p.domains.includes(d.id)).length }))
     .filter((d) => d.count > 0);
+
+// "Flagships" is the default view when any project is flagged; "All" stays one click away.
+const flagships = visibleProjects.filter((p) => p.flagship);
+const startView = flagships.length ? 'flagship' : '';
+const isStartShown = (p: (typeof visibleProjects)[number]) => !startView || p.flagship;
+// "See all" tile fills the rest of the last row in the Flagships view.
+const flagRegular = flagships.filter((p) => !p.featured).length;
+const allSpan = (3 - (flagRegular % 3)) % 3 || 3;
 ---
 <section class="section" id="projects" aria-labelledby="projects-title">
     <div class="wrap">
@@ -22,13 +30,16 @@ const filters = domains
 
         <div class="filters" id="projectFilters" data-reveal>
             <div class="filters__row" role="group" aria-label="Filter projects by field">
-                <button type="button" class="tab" data-domain="" aria-pressed="true">All <span class="tab__badge">{visibleProjects.length}</span></button>
+                {flagships.length > 0 && (
+                    <button type="button" class="tab" data-domain="flagship" aria-pressed="true">★ Flagships <span class="tab__badge">{flagships.length}</span></button>
+                )}
+                <button type="button" class="tab" data-domain="" aria-pressed={startView ? 'false' : 'true'}>All <span class="tab__badge">{visibleProjects.length}</span></button>
                 {filters.map((f) => (
                     <button type="button" class="tab" data-domain={f.id} aria-pressed="false">{f.label} <span class="tab__badge">{f.count}</span></button>
                 ))}
             </div>
             <p class="filters__status" aria-live="polite">
-                <span id="projectCount">Showing all {visibleProjects.length} projects</span>
+                <span id="projectCount">{startView ? `Showing ${flagships.length} flagship projects` : `Showing all ${visibleProjects.length} projects`}</span>
                 <button type="button" class="chip filters__clear" id="techClear" hidden></button>
             </p>
         </div>
@@ -40,6 +51,8 @@ const filters = domains
                     data-tilt
                     data-reveal
                     style={`--i:${i % 3}`}
+                    hidden={!isStartShown(p)}
+                    data-flagship={p.flagship ? '' : undefined}
                     data-domains={p.domains.join('|')}
                     data-stack={p.stack.join('|')}
                 >
@@ -69,8 +82,15 @@ const filters = domains
                 </article>
             ))}
 
+            {flagships.length > 0 && (
+                <button type="button" class="panel project-more project-all" data-reveal style={`--i:2;--span:${allSpan}`} id="projectAll" hidden={!startView}>
+                    <span class="burst project-more__burst">There's more!</span>
+                    <span class="project-more__label">See all {visibleProjects.length} projects →</span>
+                </button>
+            )}
+
             {moreProjects && (
-                <a class="panel project-more" href={moreProjects.url} target="_blank" rel="noopener" data-reveal style={`--i:2;--span:${moreSpan}`} id="projectMore">
+                <a class="panel project-more" href={moreProjects.url} target="_blank" rel="noopener" data-reveal style={`--i:2;--span:${moreSpan}`} id="projectMore" hidden={Boolean(startView)}>
                     <span class="burst project-more__burst">And more…</span>
                     <span class="project-more__label"><Fragment set:html={icons.github} />{moreProjects.label}</span>
                 </a>
@@ -214,6 +234,7 @@ const filters = domains
         text-decoration: none;
         transition: transform .3s var(--ease-pop), box-shadow .3s;
     }
+    .project-all { width: 100%; font: inherit; color: inherit; cursor: pointer; }
     .project-more:hover { transform: translate(-3px, -3px) rotate(-1deg); box-shadow: var(--shadow-lg); }
     .project-more__burst { font-size: 1.6rem; --burst-bg: #fff; }
     .project-more__label {
