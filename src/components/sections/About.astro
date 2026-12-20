@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import duck from '../../assets/duck.webp';
 import SectionHead from '../comic/SectionHead.astro';
 import { profile, currentRole, md } from '../../data/profile';
 import { icons } from '../../data/icons';
@@ -18,7 +20,10 @@ const facts = [
                 <div class="about__text">
                     {profile.about.map((p) => <p set:html={md(p)} />)}
                 </div>
-                {profile.offDuty && <p class="bubble about__off">{profile.offDuty}</p>}
+                <div class="about__duck">
+                    {profile.offDuty && <p class="bubble bubble--box about__off">{profile.offDuty}</p>}
+                    <Image class="about__portrait" src={duck} alt="Comic-style white duck in a red scarf, my avatar" widths={[240, 480]} sizes="240px" />
+                </div>
             </article>
             {facts.map((f, i) => (
                 <div class={`panel about__fact about__fact--${f.tone}`} data-reveal style={`--i:${i + 1}`}>
@@ -42,26 +47,34 @@ const facts = [
     }
     .about__story {
         grid-row: span 3;
-        display: flex;
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: 230px 1fr;
+        gap: 28px;
+        align-items: center;
         padding-top: 44px;
         font-size: 1.1rem;
         line-height: 1.7;
     }
-    .about__text { flex: 1; }
     .about__text p { max-width: 62ch; }
     .about__text p + p { margin-top: 1em; }
     .about__story :global(b) { background: linear-gradient(transparent 58%, var(--yellow) 58% 92%, transparent 92%); }
     .about__off {
-        --tail-x: 30px;
-        align-self: flex-start;
-        margin: 2em 0 20px;
-        padding: .6em 1.3em;
+        --tail-x: 52%;
+        margin-bottom: 24px;
+        padding: .6em 1em;
         font-weight: 400;
         font-size: .92rem;
         color: var(--ink-soft);
         text-align: left;
         border-width: var(--line-thin);
+    }
+    .about__duck { order: -1; } /* left of the text, so the duck looks at it */
+    .about__portrait {
+        width: 100%;
+        height: auto;
+        border: var(--line) solid var(--ink);
+        box-shadow: var(--shadow-sm);
+        rotate: 1deg;
     }
     .about__meanwhile { position: absolute; top: -3px; left: -3px; transform: none; box-shadow: none; }
 
@@ -100,5 +113,10 @@ const facts = [
     @media (max-width: 860px) {
         .about { grid-template-columns: 1fr; }
         .about__story { grid-row: auto; }
+    }
+    /* Story panel too narrow for two columns: phones, and tablets where the facts sit beside it */
+    @media (max-width: 640px), (min-width: 861px) and (max-width: 1080px) {
+        .about__story { grid-template-columns: 1fr; }
+        .about__duck { order: 0; width: min(230px, 100%); margin-inline: auto; }
     }
 </style>

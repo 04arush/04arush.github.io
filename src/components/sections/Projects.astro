@@ -1,10 +1,19 @@
 ---
 import SectionHead from '../comic/SectionHead.astro';
 import { visibleProjects, hackathons, moreProjects, domains, domainLabel, isDomainVisible, md } from '../../data/profile';
+import type { DomainId } from '../../data/profile';
 import { icons } from '../../data/icons';
 
 const SFX = ['Proven!', 'Ka-ching!', 'Zap!', 'Boom!', 'Thwip!', 'Wham!', 'Kapow!'];
 const TONES = ['', 'burst--red', 'burst--blue'];
+
+// Strip across the top of each card: one colour per visible domain, split evenly.
+const STRIP: Partial<Record<DomainId, string>> = { zk: 'var(--blue)', 'smart-contracts': 'var(--red)', protocol: 'var(--yellow)' };
+const strip = (ids: DomainId[]) => {
+    const colours = ids.filter(isDomainVisible).map((d) => STRIP[d] ?? 'var(--ink)');
+    const step = 100 / colours.length;
+    return `linear-gradient(90deg, ${colours.map((c, i) => `${c} ${i * step}% ${(i + 1) * step}%`).join(', ')})`;
+};
 
 // Filter buttons: visible domains that actually have projects, in `domains` order.
 // "More on GitHub" fills the rest of the last 3-column row.
@@ -50,7 +59,7 @@ const allSpan = (3 - (flagRegular % 3)) % 3 || 3;
                     class:list={['panel', 'tilt', 'project', { 'project--featured': p.featured }]}
                     data-tilt
                     data-reveal
-                    style={`--i:${i % 3}`}
+                    style={`--i:${i % 3};--strip:${strip(p.domains)}`}
                     hidden={!isStartShown(p)}
                     data-flagship={p.flagship ? '' : undefined}
                     data-domains={p.domains.join('|')}
@@ -145,6 +154,15 @@ const allSpan = (3 - (flagRegular % 3)) % 3 || 3;
         display: flex;
         flex-direction: column;
         gap: 12px;
+        padding-top: calc(clamp(18px, 2.4vw, 28px) + 14px);
+    }
+    .project::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 14px;
+        background: var(--dots-ink), var(--strip);
+        border-bottom: var(--line) solid var(--ink);
     }
     /* Featured: full row, story on the left, highlights as a stacked strip on the right */
     .project--featured {

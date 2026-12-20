@@ -43,6 +43,7 @@ export interface Hackathon { name: string; org: string; date: string; desc: stri
 export interface Experience {
     role: string; org: string; orgUrl?: string; start: string; end: string | null;
     meta: string[]; points: string[]; stack: string[];
+    logo?: 'cubane'; // key in LOGOS, Experience.astro
 }
 export interface SkillGroup { group: string; short: string; domains: DomainId[]; core: string[]; more: string[]; visible?: boolean }
 export interface Cert { title: string; issuer: string; date: string; url?: string }
@@ -118,6 +119,7 @@ export const experience: Experience[] = [
         role: 'Protocol Engineer',
         org: 'Cubane',
         orgUrl: 'https://cubane.space',
+        logo: 'cubane',
         start: 'Oct 2026',
         end: null,
         meta: ['Delhi, India', 'Hybrid', 'Part-time'],

@@ -5,9 +5,9 @@ import { icons } from '../../data/icons';
 
 const TONES = ['red', 'blue', 'yellow'];
 ---
-<section class="section" id="skills" aria-labelledby="skills-title">
+<section class="section skills-section" id="skills" aria-labelledby="skills-title">
     <div class="wrap">
-        <SectionHead id="skills" title="Skills & Certifications" />
+        <SectionHead id="skills" title="Skills & Certifications" blue />
 
         <div class="skills" data-tabs data-reveal>
             <div class="tab-list" role="tablist" aria-label="Skill groups">
@@ -71,6 +71,15 @@ const TONES = ['red', 'blue', 'yellow'];
 </section>
 
 <style>
+    .skills-section {
+        background: var(--dots-ink), var(--blue);
+        border-block: 4px solid var(--ink);
+    }
+    .skills-section .sub-title { color: #fff; text-shadow: 3px 3px 0 var(--ink); }
+    /* The default blue focus ring would vanish on this background */
+    .skills-section :focus-visible { outline-color: var(--yellow); }
+    .skills-section .flip__front :focus-visible { outline-color: var(--blue); }
+
     .skills { margin-bottom: 8px; }
     .card { padding: 0; overflow: hidden; }
     .card:focus-visible { outline-offset: 6px; }
@@ -127,7 +136,7 @@ const TONES = ['red', 'blue', 'yellow'];
     .card .chips { gap: 8px; }
     .card .chip { font-size: .8rem; }
 
-    .certs__hint { color: var(--ink-soft); margin: -14px 0 24px; }
+    .certs__hint { color: #fff; margin: -14px 0 24px; }
 
     .certs {
         display: grid;
@@ -153,12 +162,12 @@ const TONES = ['red', 'blue', 'yellow'];
         padding: 18px;
     }
     .flip__front { background: var(--panel); }
-    .flip:nth-child(3n + 1) .flip__front { background-image: linear-gradient(135deg, transparent 70%, rgba(215, 38, 61, .25) 70%); }
-    .flip:nth-child(3n + 2) .flip__front { background-image: linear-gradient(135deg, transparent 70%, rgba(27, 79, 156, .3) 70%); }
-    .flip:nth-child(3n) .flip__front { background-image: linear-gradient(135deg, transparent 70%, rgba(245, 197, 24, .35) 70%); }
+    .flip:nth-child(3n + 1) .flip__front { background-image: linear-gradient(135deg, transparent 70%, var(--red) 70%); }
+    .flip:nth-child(3n + 2) .flip__front { background-image: linear-gradient(135deg, transparent 70%, var(--blue) 70%); }
+    .flip:nth-child(3n) .flip__front { background-image: linear-gradient(135deg, transparent 70%, var(--yellow) 70%); }
     .flip__back {
         transform: rotateY(180deg);
-        background: var(--blue);
+        background: var(--red);
         background-image: var(--dots-ink);
         color: #fff;
         justify-content: center;

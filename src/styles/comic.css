@@ -114,7 +114,7 @@
 .panel--night .stamp { mix-blend-mode: normal; }
 
 /* Section heading: big cover-style title + rule */
-.section { position: relative; padding-block: clamp(72px, 10vw, 128px); }
+.section { position: relative; padding-block: clamp(56px, 6.5vw, 84px); }
 .section-head {
     display: flex;
     align-items: flex-end;

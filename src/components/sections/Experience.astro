@@ -1,24 +1,34 @@
 ---
 import SectionHead from '../comic/SectionHead.astro';
 import Skyline from '../comic/Skyline.astro';
+import CubaneLogo from '../comic/CubaneLogo.astro';
 import { experience, md } from '../../data/profile';
 import { icons } from '../../data/icons';
+
+const LOGOS = { cubane: CubaneLogo };
 ---
 <section class="section xp-section" id="experience" aria-labelledby="experience-title">
     <div class="xp-sky" aria-hidden="true"><span class="xp-moon"></span></div>
     <div class="wrap">
         <SectionHead id="experience" title="Experience" night />
-        {experience.map((x) => (
+        {experience.map((x) => {
+            const Logo = x.logo && LOGOS[x.logo];
+            return (
             <article class="xp">
                 <header class="panel xp__card" data-reveal>
                     {!x.end && <span class="stamp xp__stamp" style="--rot:6deg">Current</span>}
                     <p class="xp__dates">{x.start} – {x.end ?? 'Present'}</p>
-                    <h3 class="xp__role">{x.role}</h3>
-                    <p class="xp__org">
-                        {x.orgUrl
-                            ? <a href={x.orgUrl} target="_blank" rel="noopener">{x.org}<Fragment set:html={icons.ext} /></a>
-                            : x.org}
-                    </p>
+                    <div class="xp__id">
+                        <div>
+                            <h3 class="xp__role">{x.role}</h3>
+                            <p class="xp__org">
+                                {x.orgUrl
+                                    ? <a href={x.orgUrl} target="_blank" rel="noopener">{x.org}<Fragment set:html={icons.ext} /></a>
+                                    : x.org}
+                            </p>
+                        </div>
+                        {Logo && <span class="xp__logo"><Logo /></span>}
+                    </div>
                     <p class="xp__meta">{x.meta.join(', ')}</p>
                     <ul class="chips xp__stack" aria-label="Tech used">
                         {x.stack.map((t) => <li class="chip">{t}</li>)}
@@ -32,7 +42,8 @@ import { icons } from '../../data/icons';
                     ))}
                 </ul>
             </article>
-        ))}
+            );
+        })}
     </div>
     <Skyline />
 </section>
@@ -43,6 +54,7 @@ import { icons } from '../../data/icons';
         background-image: var(--dots-night), linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%);
         color: var(--night-ink);
         border-block: 4px solid var(--ink);
+        padding-top: clamp(72px, 10vw, 128px); /* keeps the heading clear of the moon */
         padding-bottom: clamp(140px, 18vw, 220px);
         overflow: hidden;
     }
@@ -82,17 +94,21 @@ import { icons } from '../../data/icons';
     .xp__stamp { position: absolute; top: 16px; right: 14px; animation: stamp-pulse 2.4s infinite; }
     @keyframes stamp-pulse { 50% { opacity: .55; } }
     .xp__dates { font-family: var(--f-mono); font-size: .82rem; font-weight: 700; color: var(--red); }
+    .xp__id { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 10px; }
+    .xp__logo {
+        flex: none;
+        width: 84px;
+    }
     .xp__role {
         font-family: var(--f-head);
         font-size: clamp(1.8rem, 3vw, 2.3rem);
         line-height: 1.05;
         text-transform: uppercase;
-        margin-top: 6px;
     }
     .xp__org { font-weight: 700; font-size: 1.15rem; margin-top: 2px; }
     .xp__org a { display: inline-flex; align-items: center; gap: 6px; text-decoration-thickness: 2px; text-underline-offset: 4px; }
     .xp__org :global(.i-ext) { width: 11px; height: 11px; }
-    .xp__meta { color: var(--ink-soft); font-size: .92rem; margin-top: 4px; }
+    .xp__meta { color: var(--ink-soft); font-size: .92rem; margin-top: 14px; }
     .xp__stack { margin-top: 16px; }
 
     .xp__points { display: grid; gap: var(--gutter); }
@@ -117,5 +133,6 @@ import { icons } from '../../data/icons';
     @media (max-width: 860px) {
         .xp { grid-template-columns: 1fr; }
         .xp__card { position: relative; top: 0; }
+        .xp__id { margin-top: 20px; } /* keeps the logo clear of the stamp */
     }
 </style>

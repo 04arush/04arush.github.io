@@ -1,8 +1,8 @@
 ---
-interface Props { id: string; title: string; lede?: string; night?: boolean }
-const { id, title, lede, night = false } = Astro.props;
+interface Props { id: string; title: string; lede?: string; night?: boolean; blue?: boolean }
+const { id, title, lede, night = false, blue = false } = Astro.props;
 ---
-<div class:list={['section-head', { 'section-head--night': night }]} data-reveal>
+<div class:list={['section-head', { 'section-head--night': night, 'section-head--blue': blue }]} data-reveal>
     <h2 class="section-title" id={`${id}-title`}>{title}</h2>
     <span class="section-rule" aria-hidden="true"></span>
 </div>
@@ -18,4 +18,9 @@ const { id, title, lede, night = false } = Astro.props;
         background: var(--dots-night);
         background-color: rgba(233, 226, 207, .06);
     }
+    .section-head--blue .section-title {
+        color: #fff;
+        text-shadow: 3px 3px 0 var(--red), 6px 6px 0 var(--ink);
+    }
+    .section-head--blue .section-rule { background-color: var(--yellow); }
 </style>

@@ -2,7 +2,7 @@
 :root {
     /* Paper & ink */
     --paper: #f1e6cc;        /* aged newsprint (page) */
-    --panel: #fbf5e6;        /* panel interior, a touch brighter */
+    --panel: #fffdf6;        /* panel interior, near-white so cards lift off the page */
     --ink: #161412;          /* warm black ink */
     --ink-soft: #3b3630;     /* secondary text on paper */
 
