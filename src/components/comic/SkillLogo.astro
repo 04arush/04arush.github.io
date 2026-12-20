@@ -1,0 +1,32 @@
+---
+/* A tool's logo, inked: thick outline, halftone shading, hard shadow. Decorative: the name is in the list beside it. */
+import { skillLogos, type LogoId } from '../../data/logos';
+interface Props { id: LogoId }
+const { id } = Astro.props;
+const { box: [x, y, w, h], px, line = 10, rim = 0, dots = '#161412', ink, art, shade } = skillLogos[id];
+const outline = line + rim * 2;
+const pad = outline / 2 + 1;
+const drop = 6;
+const [vw, vh] = [w + pad * 2 + drop, h + pad * 2 + drop];
+---
+<svg class="skill-logo" viewBox={`${x - pad} ${y - pad} ${vw} ${vh}`} width={Math.round(px * vw / vh)} height={px} aria-hidden="true" focusable="false">
+    <defs>
+        <pattern id={`${id}-dots`} width="5.5" height="5.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <circle cx="2.75" cy="2.75" r="1.7" fill={dots} />
+        </pattern>
+        <linearGradient id={`${id}-fade`} x1="0" y1="1" x2=".8" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity=".5" />
+            <stop offset=".75" stop-color="#fff" stop-opacity="0" />
+        </linearGradient>
+        <mask id={`${id}-shade`} maskUnits="userSpaceOnUse" x={x} y={y} width={w} height={h}>
+            <rect x={x} y={y} width={w} height={h} fill={`url(#${id}-fade)`} />
+        </mask>
+    </defs>
+    <g fill="#161412" stroke="#161412" stroke-width={outline} stroke-linejoin="round">
+        <path d={ink} transform={`translate(${drop} ${drop})`} />
+        <path d={ink} />
+    </g>
+    {rim > 0 && <path d={ink} fill="#fff" stroke="#fff" stroke-width={rim * 2} stroke-linejoin="round" />}
+    {art.map(([d, fill, inkLine]) => <path d={d as string} fill={fill as string} fill-rule="evenodd" stroke={inkLine ? '#161412' : undefined} stroke-width={inkLine} stroke-linejoin="round" />)}
+    {shade && <path d={shade} fill={`url(#${id}-dots)`} fill-rule="evenodd" mask={`url(#${id}-shade)`} />}
+</svg>

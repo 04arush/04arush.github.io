@@ -23,6 +23,8 @@ export type DomainId =
 
 export interface Domain { id: DomainId; label: string; visible: boolean }
 export interface Section { id: SectionId; title: string; nav: string; enabled: boolean }
+import type { LogoId } from './logos';
+
 export type SectionId = 'about' | 'experience' | 'projects' | 'services' | 'skills' | 'roadmap' | 'contact';
 
 export interface Project {
@@ -45,7 +47,7 @@ export interface Experience {
     meta: string[]; points: string[]; stack: string[];
     logo?: 'cubane'; // key in LOGOS, Experience.astro
 }
-export interface SkillGroup { group: string; short: string; domains: DomainId[]; core: string[]; more: string[]; visible?: boolean }
+export interface SkillGroup { group: string; short: string; domains: DomainId[]; core: string[]; more: string[]; logos?: LogoId[]; visible?: boolean } // logos: 2-4 ids from data/logos.ts
 export interface Cert { title: string; issuer: string; date: string; url?: string }
 export type PhaseStatus = 'done' | 'ongoing' | 'upcoming';
 export interface Roadmap { track: string; short: string; domain: DomainId; visible: boolean; phases: { title: string; desc: string; status: PhaseStatus }[] }
@@ -239,39 +241,44 @@ export const hackathons: Hackathon[] = [
 
 export const skills: SkillGroup[] = [
     {
-        group: 'Smart Contracts & Blockchain',
-        short: 'Smart Contracts',
-        domains: ['smart-contracts'],
-        core: ['Solidity', 'Foundry', 'TypeScript'],
-        more: ['Viem / Wagmi', 'OpenZeppelin', 'Fuzz & invariant testing', 'Slither', 'Echidna', 'DeFi', 'Chainlink VRF / Automation', 'Tokenization']
-    },
-    {
         group: 'Protocol, ZK & Cryptography',
         short: 'Protocol & ZK',
+        logos: ['rust', 'go', 'noir'],
         domains: ['zk', 'protocol'],
         core: ['Rust', 'Go', 'Noir', 'Cosmos SDK'],
         more: ['Circom', 'Barretenberg / UltraHonk', 'Groth16', 'arkworks', 'STARKs', 'PLONK', 'zkVMs', 'Tokio', 'Alloy', 'Consensus', 'Merkle Sum Trees', 'Poseidon / Pedersen', 'P2P networking']
     },
     {
-        group: 'Languages & Tools',
-        short: 'Tools',
-        domains: ['fullstack'],
-        core: ['TypeScript', 'Python', 'Linux / Shell', 'Git'],
-        more: ['Node.js', 'React', 'Next.js', 'PostgreSQL', 'MongoDB', 'WebAssembly']
+        group: 'Smart Contracts & Blockchain',
+        short: 'Smart Contracts',
+        logos: ['solidity', 'foundry'],
+        domains: ['smart-contracts'],
+        core: ['Solidity', 'Foundry', 'TypeScript'],
+        more: ['Viem / Wagmi', 'OpenZeppelin', 'Fuzz & invariant testing', 'Slither', 'Echidna', 'DeFi', 'Chainlink VRF / Automation', 'Tokenization']
     },
     {
         group: 'Data Science & ML',
         short: 'Data Science',
+        logos: ['python', 'pytorch'],
         domains: ['rag'],
-        core: ['Python', 'pandas', 'scikit-learn', 'SQL'],
-        more: ['NumPy', 'Matplotlib', 'Seaborn', 'Statistics & probability', 'Model evaluation', 'FastAPI', 'Pydantic', 'REST APIs']
+        core: ['Python', 'PyTorch', 'scikit-learn', 'SQL'],
+        more: ['pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Statistics & probability', 'Model evaluation', 'FastAPI', 'Pydantic', 'REST APIs']
     },
     {
         group: 'DevOps & Cloud',
         short: 'DevOps',
+        logos: ['docker', 'githubactions', 'kubernetes', 'aws'],
         domains: ['devops'],
         core: ['Docker', 'GitHub Actions', 'Linux', 'Bash'],
-        more: ['Docker Compose', 'CI/CD pipelines', 'Networking', 'DNS / TLS', 'nginx', 'systemd', 'SSH', 'Kubernetes']
+        more: ['Docker Compose', 'CI/CD pipelines', 'Networking', 'DNS / TLS', 'nginx', 'systemd', 'SSH', 'Kubernetes', 'AWS']
+    },
+    {
+        group: 'Languages & Tools',
+        short: 'Tools',
+        logos: ['typescript', 'linux', 'git', 'claude'],
+        domains: ['fullstack'],
+        core: ['TypeScript', 'Python', 'Linux / Shell', 'Git'],
+        more: ['Claude Code', 'Codex', 'Node.js', 'React', 'Next.js', 'PostgreSQL', 'MongoDB', 'WebAssembly']
     }
 ];
 

@@ -1,5 +1,6 @@
 ---
 import SectionHead from '../comic/SectionHead.astro';
+import SkillLogo from '../comic/SkillLogo.astro';
 import { visibleSkills, certifications } from '../../data/profile';
 import { icons } from '../../data/icons';
 
@@ -32,11 +33,12 @@ const TONES = ['red', 'blue', 'yellow'];
                                 {g.core.map((s) => <li>{s}</li>)}
                             </ul>
                         </div>
-                        <div>
+                        <div class="card__more">
                             <h4 class="card__label">Also experienced with</h4>
                             <ul class="chips">
                                 {g.more.map((s) => <li class="chip">{s}</li>)}
                             </ul>
+                            {g.logos && <div class="card__logos">{g.logos.map((id) => <SkillLogo id={id} />)}</div>}
                         </div>
                     </div>
                 </div>
@@ -84,7 +86,7 @@ const TONES = ['red', 'blue', 'yellow'];
     .card { padding: 0; overflow: hidden; }
     .card:focus-visible { outline-offset: 6px; }
     .card--red { --band: var(--red); --band-fg: #fff; }
-    .card--blue { --band: var(--blue); --band-fg: #fff; }
+    .card--blue { --band: var(--night-2); --band-fg: #fff; }
     .card--yellow { --band: var(--yellow); --band-fg: var(--ink); }
     .card__band {
         display: flex;
@@ -133,6 +135,18 @@ const TONES = ['red', 'blue', 'yellow'];
         border: 2px solid var(--ink);
         clip-path: polygon(50% 0, 63% 35%, 100% 38%, 71% 60%, 81% 100%, 50% 77%, 19% 100%, 29% 60%, 0 38%, 37% 35%);
     }
+    .card__more { display: flex; flex-direction: column; }
+    .card__logos {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 16px 22px;
+        margin-top: auto;
+        padding-top: 20px;
+    }
+    .card__logos :global(svg:nth-child(odd)) { rotate: -4deg; }
+    .card__logos :global(svg:nth-child(even)) { rotate: 3deg; }
     .card .chips { gap: 8px; }
     .card .chip { font-size: .8rem; }
 
@@ -209,5 +223,10 @@ const TONES = ['red', 'blue', 'yellow'];
 
     @media (max-width: 760px) {
         .card__body { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+        /* keep the logos on one row */
+        .card__logos { gap: 10px; }
+        .card__logos :global(svg) { zoom: .72; }
     }
 </style>
