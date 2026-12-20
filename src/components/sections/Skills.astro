@@ -222,11 +222,27 @@ const TONES = ['red', 'blue', 'yellow'];
     :global(html:not(.js)) .flip__btn { display: none; }
 
     @media (max-width: 760px) {
-        .card__body { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 480px) {
-        /* keep the logos on one row */
-        .card__logos { gap: 10px; }
-        .card__logos :global(svg) { zoom: .72; }
+        /* Core stack on the left, logos down the space beside it (2: a straight line, 3-4: a zigzag starting on the right), the rest below */
+        .card__body { grid-template-columns: auto minmax(0, 1fr); gap: 0 16px; }
+        .card__more { display: contents; }
+        .card__more > .card__label { grid-column: 1 / -1; grid-row: 2; margin-top: 24px; }
+        .card__more > .chips { grid-column: 1 / -1; grid-row: 3; }
+        .card__logos {
+            grid-column: 2;
+            grid-row: 1;
+            justify-self: end;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            flex-flow: column nowrap;
+            justify-content: space-evenly;
+            gap: 4px;
+        }
+        .card__logos :global(svg) { zoom: .85; }
+        .card__logos:has(> :global(svg:nth-child(3))) { width: min(100%, 135px); }
+        .card__logos:has(> :global(svg:nth-child(3))) :global(svg:nth-child(odd)) { align-self: flex-end; }
+        .card__logos:has(> :global(svg:nth-child(3))) :global(svg:nth-child(even)) { align-self: flex-start; }
+        .card__logos:has(> :global(svg:nth-child(4))) { width: min(100%, 115px); }
+        .card__logos:has(> :global(svg:nth-child(4))) :global(svg) { zoom: .72; }
     }
 </style>
